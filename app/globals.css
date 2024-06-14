@@ -40,6 +40,8 @@ body {
 }
 
 .hourlyForecastContainer {
+  position: absolute;
+  left: 200px;
   display: flex;
   justify-content: start;
   width: 80%;
