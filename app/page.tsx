@@ -1,4 +1,6 @@
 import HourlyForecast from "./HourlyForecast";
+import WeeklyForecast from "./WeeklyForecast";
+import Navbar from "./components/Navbar";
 
 export default function Home() {
 
@@ -30,11 +32,26 @@ export default function Home() {
 
   ];
 
+  const weeklyData = [
+    {day: "Today", high: 100, low: 20, weather: "sunny", chanceOfRain: 10},
+    {day: "Tuesday", high: 100, low: 20, weather: "sunny", chanceOfRain: 12},
+    {day: "Wednesday", high: 100, low: 20, weather: "sunny", chanceOfRain: 13},
+    {day: "Thursday", high: 100, low: 20, weather: "rainy", chanceOfRain: 14},
+    {day: "Friday", high: 100, low: 20, weather: "rainy", chanceOfRain: 100},
+    {day: "Saturday", high: 100, low: 20, weather: "sunny", chanceOfRain: 20},
+    {day: "Sunday", high: 100, low: 20, weather: "rainy", chanceOfRain: 50}
+  ]
+
   return (
     <main>
 
+      <Navbar />
+
       <HourlyForecast
         forecastData={forecastData}
+      />
+      <WeeklyForecast
+        weeklyForecastData={weeklyData}
       />
 
       
