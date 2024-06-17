@@ -1,5 +1,6 @@
 import HourlyForecast from "./HourlyForecast";
 import WeeklyForecast from "./WeeklyForecast";
+import Settings from "./Settings";
 
 export default function Home() {
 
@@ -50,6 +51,7 @@ export default function Home() {
       <WeeklyForecast
         weeklyForecastData={weeklyData}
       />
+      <Settings/>
 
       
     </main>
