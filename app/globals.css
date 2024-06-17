@@ -5,8 +5,8 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --background-start-rgb: 167, 216, 240;
+  --background-end-rgb: 167, 216, 240;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +25,7 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
+  background-color: rgb(var(--background-start-rgb));
 }
 
 @layer utilities {
@@ -115,7 +116,7 @@ body {
 
 .navbar {
   background-color: #a7d8f0;
-  padding: 10px 20px;
+  padding: 20px 20px 10px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
