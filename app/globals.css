@@ -5,8 +5,7 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 167, 216, 240;
-  --background-end-rgb: 167, 216, 240;
+  --background-color: #b3ecf8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,13 +18,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-  background-color: rgb(var(--background-start-rgb));
+  background-color: var(--background-color);
 }
 
 @layer utilities {
@@ -115,7 +108,6 @@ body {
 }
 
 .navbar {
-  background-color: #a7d8f0;
   padding: 20px 20px 10px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
@@ -124,7 +116,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10px;
+  padding: 25px 10px;
+  background-color: #a8e1ec;
 }
 
 .navbar-left h1 {
@@ -145,7 +138,7 @@ body {
   padding: 8px 12px;
   border-radius: 20px;
   border: 1px solid #ccc;
-  background-color: #e0f7fa;
+  background-color: #88e1f3;
 }
 
 .navbar-right {
