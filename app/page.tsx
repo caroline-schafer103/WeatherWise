@@ -1,6 +1,7 @@
 import HourlyForecast from "./HourlyForecast";
 import WeeklyForecast from "./WeeklyForecast";
 import Settings from "./Settings";
+import Navbar from "./components/Navbar";
 
 export default function Home() {
 
@@ -44,6 +45,8 @@ export default function Home() {
 
   return (
     <main>
+
+      <Navbar />
 
       <HourlyForecast
         forecastData={forecastData}
