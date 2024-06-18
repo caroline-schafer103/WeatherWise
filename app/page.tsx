@@ -1,9 +1,12 @@
 "use client";
 
-import HourlyForecast from "./HourlyForecast";
-import WeeklyForecast from "./WeeklyForecast";
-import Settings from "./Settings";
+import HourlyForecast from "./components/HourlyForecast";
+import WeeklyForecast from "./components/WeeklyForecast";
+import Settings from "./components/Settings";
 import Navbar from "./components/Navbar";
+import CityDisplay from "./components/CityDisplay";
+import DateDisplay from "./components/DateDisplay";
+
 import React, { useState, useEffect } from "react";
 import DailyWeather from "../backend/sevenDay"
 export default function Home() {
@@ -163,7 +166,14 @@ const convertTime = (time: String) => {
   return (
     <main>
 
-    <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+
+      <DateDisplay/>
+
+      <CityDisplay
+        city = {"Dublin"}
+        stateOrCountry = {"Ireland"}/>
+      
 
       <HourlyForecast
         forecastData={hourlyforecastData}
