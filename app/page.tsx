@@ -1,6 +1,7 @@
 "use client";
 import HourlyForecast from "./HourlyForecast";
 import WeeklyForecast from "./WeeklyForecast";
+import Settings from "./Settings";
 import Navbar from "./components/Navbar";
 import React, { useState, useEffect } from "react";
 import DailyWeather from "../backend/sevenDay"
@@ -109,6 +110,7 @@ export default function Home() {
       <WeeklyForecast
   weeklyForecastData={weeklyforecastData}
       />
+      <Settings/>
 
       {/* other components */}
     </main>

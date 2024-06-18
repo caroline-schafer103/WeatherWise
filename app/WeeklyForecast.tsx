@@ -59,30 +59,6 @@ const ChanceOfRainCard = ({chanceOfRain}: {chanceOfRain: number}) => {
 
 const WeeklyForecast: React.FC<WeeklyForcastProps> = ({ weeklyForecastData }) => {
 
-  //   const renderData = (data: DayData) => {
-  //     const renderDataArray = Object.entries(data).map(([key, value], index) => {
-  //         if (key !== 'day' && key !== "weather") {
-  //             return (
-  //                 <div className="data" key={index}>
-  //                     <p className={key}>{value}</p>
-  //                     <p className = "label">{key}</p>
-  //                 </div>
-  //             );
-  //         } else if (key === 'weather'){
-  //             return (
-  //                 <div className = "data" key = {index}>
-  //                     {getIcon(value as string)}
-  //                     <p className = "label">{key}</p>
-  //                 </div>
-  //             );
-  //         }
-  //         return null;
-  //     });
-  
-  //     return renderDataArray;
-  // }
-
-
     return (
         <div className = "weeklyForecastContainer">
             {weeklyForecastData.map((weeklyData, index) => (
