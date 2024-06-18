@@ -74,8 +74,10 @@ export default function Home() {
   //useEffect for weekly
   useEffect(() => {
     if (meteoData) {
+      const month = new Date().toLocaleString('default',{month:'long'});
+      const currentDay = new Date().getDate();
       const newForecastData = meteoData.daily.temperature_2m_max.map((high: number, index: number) => ({
-        day: `Day ${index + 1}`,
+        day: month + " " + String(currentDay+index),
         high: Math.round(high),
         low: Math.round(meteoData.daily.temperature_2m_min[index]),
         weather: meteoData.daily.weather_code[index],
