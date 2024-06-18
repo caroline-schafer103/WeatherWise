@@ -1,15 +1,22 @@
+"use client";
 import Link from 'next/link'
 import React, { useState, ChangeEvent, KeyboardEvent } from 'react'
 import { FaCalendarAlt, FaMapMarkerAlt, FaCog } from 'react-icons/fa'
 
-const Navbar = () => {
-    const [search, setSearch] = useState<string>('');
+type NavbarProps = {
+    setSearch: React.Dispatch<React.SetStateAction<string>>;
+    search: string;
+    handleEnter: (value: string) => void;
+  };
+  const Navbar = ({ setSearch,search,handleEnter }: NavbarProps) => {
 
+    
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'Enter') {
-            console.log('Enter key was pressed, Search text: ', search);
+          setSearch(event.currentTarget.value);
+          handleEnter(event.currentTarget.value);
         }
-    }
+      }
 
     const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
         setSearch(event.target.value);
@@ -22,18 +29,18 @@ const Navbar = () => {
                     <h1>Weather Wise</h1>
                 </div>
                 <div className='navbar-center'>
-                    <input 
-                        type='text' 
-                        placeholder='Search' 
-                        className='search-input' 
+                    <input
+                        type='text'
+                        placeholder='Search'
+                        className='search-input'
                         value={search}
                         onChange={handleInputChange}
                         onKeyDown={handleKeyDown}
                     />
                 </div>
                 <div className='navbar-right'>
-                    <Link href='/forecast'>
-                        <a><FaCalendarAlt className='navbar-icon' /></a>
+                    <Link href='/forecast' passHref>
+                        <FaCalendarAlt className='navbar-icon' />
                     </Link>
                     <button className='icon-button'>
                         <FaMapMarkerAlt className='navbar-icon' />

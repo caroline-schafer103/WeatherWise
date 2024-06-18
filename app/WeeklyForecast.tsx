@@ -16,7 +16,7 @@ interface WeeklyForcastProps {
 const HighCard = ({high}: {high: number}) => {
   return (
     <div className = "data">
-      <p>{high}°C</p>
+      <p>{high}°F</p>
       <p className = "label">high</p>
     </div>
   )
@@ -26,7 +26,7 @@ const HighCard = ({high}: {high: number}) => {
 const LowCard = ({low}: {low: number}) => {
   return (
     <div className = "data">
-      <p>{low}°C</p>
+      <p>{low}°F</p>
       <p className = "label">low</p>
     </div>
   )
