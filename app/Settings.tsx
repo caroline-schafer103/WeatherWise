@@ -7,10 +7,22 @@ import { ChangeEvent } from "react";
 interface SettingsProps {
     handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
     isFahrenheit: boolean; 
+    handleTimeChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    isMilitary: boolean; 
+}
+
+interface TempProps {
+    handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    isFahrenheit: boolean; 
+}
+
+interface TimeProps {
+    handleTimeChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    isMilitary: boolean; 
 }
 
 
-const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) => {
+const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isMilitary, handleTimeChange }) => {
     return (
         <div className = "settingsContainer">
             <h1>Settings</h1>
@@ -21,7 +33,9 @@ const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) =
                 isFahrenheit = {isFahrenheit}
                 handleTempChange = {handleTempChange}/>
             <hr/>
-            <TimeSetting/>
+            <TimeSetting
+                isMilitary={isMilitary}
+                handleTimeChange={handleTimeChange} />
             <hr/>
 
             <ColorSetting/>
@@ -29,7 +43,7 @@ const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) =
     )
 }
 
-const TemperatureSetting: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) => {
+const TemperatureSetting: React.FC<TempProps> = ({ handleTempChange, isFahrenheit }) => {
     
     return (
         <div className = "tempSettingContainer">
@@ -58,15 +72,29 @@ const TemperatureSetting: React.FC<SettingsProps> = ({ handleTempChange, isFahre
     )
 }
 
-const TimeSetting = () => {
+const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
     return (
         <div className = "timeSettingContainer">
             <h2 className = "settingTitle">Time</h2>
             <form>
-                <div className = "option"><label htmlFor = "military">Military</label>
-                <input type = "radio" id = "military" name = "military" value = "Military"></input></div>
-                <div className = "option"><label htmlFor = "regular">Regular</label>
-                <input type = "radio" id = "regular" name = "regular" value = "Regular"></input></div>
+                <label>
+                    <input 
+                        type = "radio"
+                        value = "military"
+                        checked = {isMilitary}
+                        onChange = {handleTimeChange}
+                    />
+                    Military 
+                </label>
+                <label>
+                    <input 
+                        type = "radio"
+                        value = "regular"
+                        checked = {!isMilitary}
+                        onChange = {handleTimeChange}
+                    />
+                    Regular 
+                </label>
             </form>
         </div>
     )

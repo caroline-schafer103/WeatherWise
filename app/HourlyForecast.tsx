@@ -11,9 +11,11 @@ interface HourlyForecastProps {
     forecastData: HourData[];
     isFahrenheit: boolean; 
     convertTemp: (temp: number) => number;
+    convertTime: (time: String) => String;
+
   }
 
-  const HourlyForecast: React.FC<HourlyForecastProps> = ({ forecastData, isFahrenheit, convertTemp }) => {
+  const HourlyForecast: React.FC<HourlyForecastProps> = ({ forecastData, isFahrenheit, convertTemp, convertTime }) => {
 
   
 
@@ -30,7 +32,7 @@ interface HourlyForecastProps {
                   key={index}>
           {getIcon(hourData.weather)}
           <p>{convertTemp(hourData.temperature)}{isFahrenheit ? '°F' : '°C'}</p>
-          <p>{hourData.time}</p>
+          <p>{convertTime(hourData.time)}</p>
       </div>
     ))}
   </div>

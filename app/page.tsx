@@ -18,22 +18,6 @@ export default function Home() {
   const [meteoData2, setMeteoData2] = useState<any>(null);
   const [hourlyforecastData, setHourlyForecastData] = useState([]);
 
-  
-  const [isFahrenheit, setIsFahrenheit] = useState(true);
-
-  const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setIsFahrenheit(e.target.value === "fahrenheit");
-  }
-
-  const convertTemp = (temp: number) => {
-    if (isFahrenheit) {
-        return Math.round(temp);
-    }
-    else {
-        return Math.round((temp - 32) * 5/9);
-    }
-}
-  
   const handleSearch = async (cityParam:string) => {
     setError('');
     setWeatherData(null);
@@ -131,6 +115,51 @@ export default function Home() {
     }
   }, [meteoData2]);
 
+  
+  
+  const [isFahrenheit, setIsFahrenheit] = useState(true);
+
+  const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIsFahrenheit(e.target.value === "fahrenheit");
+  }
+
+  const convertTemp = (temp: number) => {
+    if (isFahrenheit) {
+        return Math.round(temp);
+    }
+    else {
+        return Math.round((temp - 32) * 5/9);
+    }
+}
+  
+const [isMilitary, setIsMilitary] = useState(true);
+
+const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  setIsMilitary(e.target.value === "military");
+}
+
+const convertTime = (time: String) => {
+  if (isMilitary) {
+    return time;
+  }
+  else {
+    let hourString = time.substring(0, 2); 
+    let hour = parseInt(hourString, 10);
+    let m = ""
+    if (hour > 12) {
+      hour = hour - 12;
+      m = "PM" 
+    }
+    else {
+      m = "AM"
+      if (hour == 0){
+        hour = 12;
+      }
+    }
+    return `${hour}${m}`;
+  }
+}
+
   return (
     <main>
 
@@ -140,6 +169,7 @@ export default function Home() {
         forecastData={hourlyforecastData}
         isFahrenheit = {isFahrenheit}
         convertTemp = {convertTemp}
+        convertTime = {convertTime}
       />
       <WeeklyForecast
         weeklyForecastData={weeklyforecastData}
@@ -148,7 +178,9 @@ export default function Home() {
       />
       <Settings
         isFahrenheit = {isFahrenheit}
-        handleTempChange = {handleTempChange}/>
+        handleTempChange = {handleTempChange}
+        isMilitary = {isMilitary}
+        handleTimeChange = {handleTimeChange}/>
 
       
     </main>
