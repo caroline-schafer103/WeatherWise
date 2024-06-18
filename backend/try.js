@@ -1,5 +1,5 @@
 function greet() {
-    console.log("hello");
+    return 4;
 }
   
   module.exports = greet;

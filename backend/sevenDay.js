@@ -6,20 +6,19 @@ export default function DailyWeather() {
   const [meteoData, setMeteoData] = useState(null);
   const [error, setError] = useState('');
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
+  const handleSearch = async (cityParam) => {
     setError('');
     setWeatherData(null);
     setMeteoData(null);
 
-    if (city.trim() === '') {
+    if (cityParam.trim() === '') {
       setError('Please enter a city name');
       return;
     }
 
     try {
       const apiKey1 = '9b8505bdc49bc9746c25796f9f06ef67';
-      const url1 = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey1}`;
+      const url1 = `https://api.openweathermap.org/data/2.5/weather?q=${cityParam}&appid=${apiKey1}`;
 
       const weatherResponse = await fetch(url1);
       const weatherJson = await weatherResponse.json();
@@ -48,7 +47,10 @@ export default function DailyWeather() {
   return (
     <div>
       <h1>Daily Weather Information</h1>
-      <form onSubmit={handleSearch}>
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        handleSearch(city);
+      }}>
         <input
           type="text"
           value={city}
