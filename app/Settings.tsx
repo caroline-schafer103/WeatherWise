@@ -1,15 +1,25 @@
+"use client";
+
 import React from 'react';
 import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
+import { ChangeEvent } from "react";
+
+interface SettingsProps {
+    handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
+    isFahrenheit: boolean; 
+}
 
 
-const Settings = () => {
+const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) => {
     return (
         <div className = "settingsContainer">
             <h1>Settings</h1>
             <hr/>
             <NotificationSetting/>
             <hr/>
-            <TemperatureSetting/>
+            <TemperatureSetting
+                isFahrenheit = {isFahrenheit}
+                handleTempChange = {handleTempChange}/>
             <hr/>
             <TimeSetting/>
             <hr/>
@@ -19,15 +29,30 @@ const Settings = () => {
     )
 }
 
-const TemperatureSetting = () => {
+const TemperatureSetting: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit }) => {
+    
     return (
         <div className = "tempSettingContainer">
             <h2 className = "settingTitle">Temperature</h2>
             <form>
-                <div className = "option"><label htmlFor = "farenheit">Farhenheit</label>
-                <input type = "radio" id = "farenheit" name = "farenheit" value = "Farenheit"></input> </div>
-                <div className = "option"><label htmlFor = "celcius">Celsius</label>
-                <input type = "radio" id = "celcius" name = "celcius" value = "Celcius"></input></div>
+                <label>
+                    <input 
+                        type = "radio"
+                        value = "fahrenheit"
+                        checked = {isFahrenheit}
+                        onChange = {handleTempChange}
+                    />
+                    Fahrenheit 
+                </label>
+                <label>
+                    <input 
+                        type = "radio"
+                        value = "celsius"
+                        checked = {!isFahrenheit}
+                        onChange = {handleTempChange}
+                    />
+                    Celsius 
+                </label>
             </form>
         </div>
     )
@@ -71,10 +96,3 @@ const ColorSetting = () => {
 }
 
 export default Settings;
-
-
-//Farenheit versus celsius
-//Time preferences
-//Color theme
-//Notification preferences
-//Font sizes 

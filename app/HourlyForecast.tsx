@@ -9,9 +9,13 @@ interface HourData {
 
 interface HourlyForecastProps {
     forecastData: HourData[];
+    isFahrenheit: boolean; 
+    convertTemp: (temp: number) => number;
   }
 
-  const HourlyForecast: React.FC<HourlyForecastProps> = ({ forecastData }) => {
+  const HourlyForecast: React.FC<HourlyForecastProps> = ({ forecastData, isFahrenheit, convertTemp }) => {
+
+  
 
     const getIcon = (weather: String) => {
       return (
@@ -19,21 +23,17 @@ interface HourlyForecastProps {
       );
     }
     
-
-
     return (
-      <div className = "container" >
-            <div className = "hourlyForecastContainer">
-                {forecastData.map((hourData, index) => (
-                    <div className = "card"
-                        key={index}>
-                {getIcon(hourData.weather)}
-              <p>{hourData.temperature}°C</p>
-              <p>{hourData.time}</p>
-            </div>
-          ))}
-        </div>
+      <div className = "hourlyForecastContainer">
+          {forecastData.map((hourData, index) => (
+              <div className = "card"
+                  key={index}>
+          {getIcon(hourData.weather)}
+          <p>{convertTemp(hourData.temperature)}{isFahrenheit ? '°F' : '°C'}</p>
+          <p>{hourData.time}</p>
       </div>
+    ))}
+  </div>
     );
   };
   
