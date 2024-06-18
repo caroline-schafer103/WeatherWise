@@ -75,13 +75,20 @@ export default function Home() {
   //useEffect for weekly
   useEffect(() => {
     if (meteoData) {
+      let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
+        "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
+        "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
+        "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
+        "99":"Thunderstorm"
+      };
+
       const month = new Date().toLocaleString('default',{month:'long'});
       const currentDay = new Date().getDate();
       const newForecastData = meteoData.daily.temperature_2m_max.map((high: number, index: number) => ({
         day: month + " " + String(currentDay+index),
         high: Math.round(high),
         low: Math.round(meteoData.daily.temperature_2m_min[index]),
-        weather: meteoData.daily.weather_code[index],
+        weather: hashMap[String(meteoData.daily.weather_code[index])],
         chanceOfRain: meteoData.daily.precipitation_probability_max[index]
       }));
   
@@ -91,9 +98,16 @@ export default function Home() {
   
   //useEffect for hourly
   useEffect(() => {
+    let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
+      "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
+      "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
+      "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
+      "99":"Thunderstorm"
+    };
+
     if (meteoData2) {
       const newForecastData = meteoData2.hourly.temperature_2m.map((high: number, index: number) => ({
-        weather: meteoData2.hourly.weather_code[index],
+        weather: hashMap[String(meteoData2.hourly.weather_code[index])],
         temperature: Math.round(meteoData2.hourly.temperature_2m[index]),
         time: `${index}:00`
       }));
