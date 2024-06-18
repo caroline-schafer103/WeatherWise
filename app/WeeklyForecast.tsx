@@ -11,22 +11,30 @@ interface DayData {
 
 interface WeeklyForcastProps {
     weeklyForecastData: DayData[];
+    isFahrenheit: boolean;
+    convertTemp: (temp: number) => number;
 }
 
-const HighCard = ({high}: {high: number}) => {
+interface TempCardProps {
+  temp: number;
+  isFahrenheit: boolean;
+  convertTemp: (temp: number) => number;
+}
+
+const HighCard: React.FC<TempCardProps> = ({ temp, isFahrenheit, convertTemp }) => {
   return (
     <div className = "data">
-      <p>{high}°C</p>
+      <p>{convertTemp(temp)}{isFahrenheit ? '°F' : '°C'}</p>
       <p className = "label">high</p>
     </div>
   )
 }
 
 
-const LowCard = ({low}: {low: number}) => {
+const LowCard: React.FC<TempCardProps> = ({ temp, isFahrenheit, convertTemp }) => {
   return (
     <div className = "data">
-      <p>{low}°C</p>
+      <p>{convertTemp(temp)}{isFahrenheit ? '°F' : '°C'}</p>
       <p className = "label">low</p>
     </div>
   )
@@ -57,7 +65,7 @@ const ChanceOfRainCard = ({chanceOfRain}: {chanceOfRain: number}) => {
   )
 }
 
-const WeeklyForecast: React.FC<WeeklyForcastProps> = ({ weeklyForecastData }) => {
+const WeeklyForecast: React.FC<WeeklyForcastProps> = ({ weeklyForecastData, isFahrenheit, convertTemp }) => {
 
     return (
         <div className = "weeklyForecastContainer">
@@ -68,9 +76,13 @@ const WeeklyForecast: React.FC<WeeklyForcastProps> = ({ weeklyForecastData }) =>
                     </div>
                     <div className = "dayData">
                         <HighCard 
-                          high = {weeklyData.high}/>
+                          temp = {weeklyData.high}
+                          isFahrenheit = {isFahrenheit}
+                          convertTemp = {convertTemp}/>
                         <LowCard
-                          low = {weeklyData.low}/>
+                          temp = {weeklyData.low}
+                          isFahrenheit = {isFahrenheit}
+                          convertTemp = {convertTemp}/>
                         <WeatherCard
                           weather = {weeklyData.weather}/>
                         <ChanceOfRainCard

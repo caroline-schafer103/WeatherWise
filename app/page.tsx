@@ -1,7 +1,10 @@
+"use client";
+
 import HourlyForecast from "./HourlyForecast";
 import WeeklyForecast from "./WeeklyForecast";
 import Settings from "./Settings";
 import Navbar from "./components/Navbar";
+import React, {useState} from "react"; 
 
 export default function Home() {
 
@@ -43,6 +46,21 @@ export default function Home() {
     {day: "Sunday", high: 100, low: 20, weather: "rainy", chanceOfRain: 50}
   ]
 
+  const [isFahrenheit, setIsFahrenheit] = useState(true);
+
+  const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIsFahrenheit(e.target.value === "fahrenheit");
+  }
+
+  const convertTemp = (temp: number) => {
+    if (isFahrenheit) {
+        return Math.round(temp);
+    }
+    else {
+        return Math.round((temp - 32) * 5/9);
+    }
+}
+
   return (
     <main>
 
@@ -50,11 +68,17 @@ export default function Home() {
 
       <HourlyForecast
         forecastData={forecastData}
+        isFahrenheit = {isFahrenheit}
+        convertTemp = {convertTemp}
       />
       <WeeklyForecast
         weeklyForecastData={weeklyData}
+        isFahrenheit = {isFahrenheit}
+        convertTemp = {convertTemp}
       />
-      <Settings/>
+      <Settings
+        isFahrenheit = {isFahrenheit}
+        handleTempChange = {handleTempChange}/>
 
       
     </main>
