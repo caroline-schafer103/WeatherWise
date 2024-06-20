@@ -7,9 +7,8 @@ import Navbar from "./components/Navbar";
 import CityDisplay from "./components/CityDisplay";
 import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
-
 import React, { useState, useEffect } from "react";
-import DailyWeather from "../backend/sevenDay"
+import getCurrentEasternTimeHour from "../backend/time"
 export default function Home() {
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -21,7 +20,13 @@ export default function Home() {
   //for hourly
   const [meteoData2, setMeteoData2] = useState<any>(null);
   const [hourlyforecastData, setHourlyForecastData] = useState([]);
-
+  //for curren//for hourly
+  const [meteoData3, setMeteoData3] = useState<any>(null);
+  const [humidity, setHumidity] = useState(0);
+  let temperature: number = 0;
+  let precipatation: string = '';
+  let chanceOfRain: number = 0;
+  let wind: number = 0;
   const handleSearch = async (cityParam:string) => {
     setError('');
     setWeatherData(null);
@@ -48,6 +53,7 @@ export default function Home() {
 
       const latitude = weatherJson.coord.lat;
       const longitude = weatherJson.coord.lon;
+      setHumidity(weatherJson.main.humidity);
       //url2 is for weekly report
       const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`
       const meteoResponse = await fetch(url2);
@@ -61,6 +67,11 @@ export default function Home() {
       const meteoJson2 = await meteoResponse2.json();
       setMeteoData2(meteoJson2);
 
+      //url 4 is for current report
+      const url4 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=1`;
+      const meteoResponse3 = await fetch(url4);
+      const meteoJson3 = await meteoResponse3.json();
+      setMeteoData3(meteoJson3);
     } catch (error) {
       console.error('Error fetching weather data:', error);
       setError('Error fetching weather data.');
@@ -119,7 +130,21 @@ export default function Home() {
     }
   }, [meteoData2]);
 
-  
+  //useEffect for current
+  let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
+    "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
+    "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
+    "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
+    "99":"Thunderstorm"
+  };
+
+  if (meteoData3) {
+      temperature= Math.round(meteoData3.current_weather.temperature);
+      precipatation = hashMap[String(meteoData3.current_weather.weathercode)];
+      chanceOfRain = meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
+      wind =  meteoData3.current_weather.windspeed;
+  }
+
   
   const [isFahrenheit, setIsFahrenheit] = useState(true);
 
@@ -183,11 +208,11 @@ const convertTime = (time: String) => {
         convertTime = {convertTime}
       />
       <WeatherConditions 
-        temperature = {1}
-        precipatation = {"Rain"}
-        chanceOfRain = {70}
-        wind = {10}
-        humidity = {50} />
+        temperature = {temperature}
+        precipatation = {precipatation}
+        chanceOfRain = {chanceOfRain}
+        wind = {wind}
+        humidity = {humidity} />
       <WeeklyForecast
         weeklyForecastData={weeklyforecastData}
         isFahrenheit = {isFahrenheit}

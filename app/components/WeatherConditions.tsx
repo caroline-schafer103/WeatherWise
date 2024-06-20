@@ -63,7 +63,7 @@ interface WeatherConditionsProp {
             <div className = "condition-card">
                 <h2>Wind</h2>
                 <WiStrongWind className = "wind" size = {100} />
-                <h3>{temperature}°F</h3>
+                <h3>{wind} MPH</h3>
             </div>
             <div className = "condition-card">
                 <h2>Humditiy</h2>
