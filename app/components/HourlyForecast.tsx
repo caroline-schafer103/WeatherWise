@@ -1,5 +1,5 @@
 import React from 'react';
-import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
+import { WiDaySunny, WiRain, WiCloudy, WiFog, WiSnow, WiThunderstorm } from 'react-icons/wi'; // import other icons as needed
 
 interface HourData {
     weather: string;
@@ -20,9 +20,24 @@ interface HourlyForecastProps {
   
 
     const getIcon = (weather: String) => {
-      return (
-        weather === "sunny" ? <WiDaySunny size = {32} /> : <WiRain size = {32} />
-      );
+      if (weather === "Clear Sky") {
+        return <WiDaySunny className = "sunny" size = {45} />
+      }
+      else if (weather === "Rain") {
+        return <WiRain className = "rain" size = {45} />
+      }
+      else if (weather === "Cloudy") {
+        return <WiCloudy className = "cloudy" size = {45} />
+      }
+      else if (weather === "Fog") {
+        return <WiFog className = "fog" size = {45} />
+      }
+      else if (weather === "Snow") {
+        return <WiSnow className = "snow" size = {45} />
+      }
+      else if (weather === "Thunderstorm") {
+        return <WiThunderstorm className = "thunderstorm" size = {45} />
+      }
     }
     
     return (

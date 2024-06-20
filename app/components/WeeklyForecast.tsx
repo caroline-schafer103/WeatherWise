@@ -1,5 +1,5 @@
 import React from 'react';
-import { WiDaySunny, WiRain } from 'react-icons/wi'; 
+import { WiDaySunny, WiRain, WiCloudy, WiFog, WiSnow, WiThunderstorm } from 'react-icons/wi'; // import other icons as needed
 
 interface DayData {
     day: String,
@@ -43,9 +43,24 @@ const LowCard: React.FC<TempCardProps> = ({ temp, isFahrenheit, convertTemp }) =
 const WeatherCard = ({weather}: {weather: String}) => {
 
   const getIcon = (weather: String) => {
-    return (
-        weather === "sunny" ? <WiDaySunny size = {30} color = {"yellow"} /> : <WiRain size = {30} color = {"lightblue"} />
-    );
+    if (weather === "Clear Sky") {
+      return <WiDaySunny className = "sunny" size = {45} />
+    }
+    else if (weather === "Rain") {
+      return <WiRain className = "rain" size = {45} />
+    }
+    else if (weather === "Cloudy") {
+      return <WiCloudy className = "cloudy" size = {45} />
+    }
+    else if (weather === "Fog") {
+      return <WiFog className = "fog" size = {45} />
+    }
+    else if (weather === "Snow") {
+      return <WiSnow className = "snow" size = {45} />
+    }
+    else if (weather === "Thunderstorm") {
+      return <WiThunderstorm className = "thunderstorm" size = {45} />
+    }
   }
 
   return (
@@ -67,12 +82,31 @@ const ChanceOfRainCard = ({chanceOfRain}: {chanceOfRain: number}) => {
 
 const WeeklyForecast: React.FC<WeeklyForcastProps> = ({ weeklyForecastData, isFahrenheit, convertTemp }) => {
 
+
+  const getDay = (day: String) => {
+    var currentYear = new Date().getFullYear();
+    var date = new Date(day + ', ' + currentYear);
+
+    var today = new Date();
+
+    if (date.getFullYear() === today.getFullYear()
+        && date.getMonth() === today.getMonth()
+        && date.getDate() === today.getDate()) {
+          return "Today";
+        }
+    else {
+      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return days[date.getDay()];
+    }
+
+  }
+
     return (
         <div className = "weeklyForecastContainer">
             {weeklyForecastData.map((weeklyData, index) => (
                 <div className = "dayCard" key = {index}>
                     <div className = "day">
-                        <p>{weeklyData.day}</p>
+                        <p>{getDay(weeklyData.day)}</p>
                     </div>
                     <div className = "dayData">
                         <HighCard 

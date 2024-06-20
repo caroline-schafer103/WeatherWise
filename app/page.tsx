@@ -6,6 +6,7 @@ import Settings from "./components/Settings";
 import Navbar from "./components/Navbar";
 import CityDisplay from "./components/CityDisplay";
 import DateDisplay from "./components/DateDisplay";
+import WeatherConditions from "./components/WeatherConditions";
 
 import React, { useState, useEffect } from "react";
 import DailyWeather from "../backend/sevenDay"
@@ -181,6 +182,12 @@ const convertTime = (time: String) => {
         convertTemp = {convertTemp}
         convertTime = {convertTime}
       />
+      <WeatherConditions 
+        temperature = {1}
+        precipatation = {"Rain"}
+        chanceOfRain = {70}
+        wind = {10}
+        humidity = {50} />
       <WeeklyForecast
         weeklyForecastData={weeklyforecastData}
         isFahrenheit = {isFahrenheit}

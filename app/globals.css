@@ -5,7 +5,14 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-color: #b3ecf8;
+  --l1: #e2eafc;
+  --l2: #ccdbfd;
+  --l3: #c1d3fe;
+  --l4: #abc4ff;
+  --d1: #001845;
+  --d2: #023e7d;
+  --d3: #0353a4;
+  --d4: #0466c8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,7 +25,7 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background-color: var(--background-color);
+  background-color: var(--l1);
 }
 
 @layer utilities {
@@ -33,6 +40,8 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
+  color: var(--d1);
+
 }
 
 nav {
@@ -46,8 +55,8 @@ nav {
   align-items: center;
   margin-top: 25px;
   padding: 10px;
-  color: grey;
-  font-size: 20px; 
+  color: var(--d2);
+  font-size: 25px; 
   letter-spacing: 2px;
 }
 
@@ -60,13 +69,14 @@ nav {
 }
 
 .city {
-  color: darkblue;
+  color: var(--d2);
   font-size: 80px;
-  letter-spacing: 5px;
+  letter-spacing: 10px;
+  font-weight: bold;
 }
 
 .stateOrCountry{
-  color: cornflowerblue;
+  color: var(--d3);
   font-size: 40px;
 }
 
@@ -75,10 +85,10 @@ nav {
   justify-content: start;
   flex-wrap: nowrap;
   white-space: nowrap; /* add this line */
-  width: 80%;
+  width: 60%;
   overflow-x: auto;
   border-radius: 10px;
-  background-color: cornflowerblue;
+  background-color: var(--l4);
   margin: 1.5%;
 }
 
@@ -91,7 +101,6 @@ nav {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: white;
 }
 
 .time {
@@ -103,7 +112,7 @@ nav {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  width: 70%;  
+  width: 60%;  
 }
 
 .dayCard {
@@ -113,8 +122,7 @@ nav {
   width: 100%;
   height: 75px; /* adjust as needed */
   border-radius: 10px;
-  background-color: darkblue;
-  color: white;
+  background-color: var(--l4);
   margin: 5px;
   padding: 20px;
 }
@@ -155,18 +163,16 @@ nav {
   justify-content: center;
   align-items: center;
   width: 40%;
-  background-color: cornflowerblue;
+  background-color: var(--l4);
   margin: 40px;
   border-radius: 10px;
   padding: 50px;
-  color: white;
   font-size: 40px;
 }
 
 .settingsContainer hr {
   border: none; /* Remove the default border */
   height: 2px; /* Set the height (thickness) of the line */
-  background-color: white; /* Set the color of the line */
   width: 100%; /* Ensure the hr takes the full width */
 }
 
@@ -215,13 +221,12 @@ form input[type="radio"] {
   justify-content: space-between;
   align-items: center;
   padding: 25px 10px;
-  background-color: #a8e1ec;
+  background-color: var(--l2);
 }
 
 .navbar-left h1 {
   font-size: 24px;
   font-weight: bold;
-  color: #000;
   margin: 0;
 }
 
@@ -236,7 +241,7 @@ form input[type="radio"] {
   padding: 8px 12px;
   border-radius: 20px;
   border: 1px solid #ccc;
-  background-color: #88e1f3;
+  background-color: var(--l3);
 }
 
 .navbar-right {
@@ -246,7 +251,6 @@ form input[type="radio"] {
 
 .navbar-icon {
   font-size: 24px;
-  color: #000;
   margin-left: 20px;
 }
 
@@ -255,4 +259,68 @@ form input[type="radio"] {
   border: none;
   cursor: pointer;
   padding: 0;
+}
+
+.WeatherConditionsContainer {
+  display: flex;
+  flex-direction: row; /* Changed from column to row */
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 20px
+}
+
+.condition-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  background-color: var(--l4);
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  border-radius: 30px;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 600px) {
+  .condition-card {
+    flex: 0 0 48%; /* less than 50% to leave some space between cards */
+  }
+}
+
+.condition-card h2 {
+  font-size: 30px;
+}
+
+.condition-card h3 {
+  font-size: 30px;
+}
+
+.sunny {
+  color: yellow;
+}
+
+.cloudy, .fog, .thunderstorm, .rain {
+  color: #6c757d;
+}
+
+.snow {
+  color: white;
+}
+
+
+.tempHot {
+  color: #780116;
+}
+
+.tempMild {
+  color: #f7b267;
+}
+
+.tempCold {
+  color: var(--d3)
+}
+
+.humidity, .wind{
+  color: var(--d2)
 }
