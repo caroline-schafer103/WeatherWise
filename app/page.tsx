@@ -27,6 +27,12 @@ export default function Home() {
   let precipatation: string = '';
   let chanceOfRain: number = 0;
   let wind: number = 0;
+  
+  //default is NYC
+  useEffect(() => {
+    handleSearch('New York');
+  }, []);
+
   const handleSearch = async (cityParam:string) => {
     setError('');
     setWeatherData(null);
@@ -62,7 +68,7 @@ export default function Home() {
       setMeteoData(meteoJson);
 
       //url 3 is for hourly report
-      const url3 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=1`;
+      const url3 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=3`;
       const meteoResponse2 = await fetch(url3);
       const meteoJson2 = await meteoResponse2.json();
       setMeteoData2(meteoJson2);
@@ -120,17 +126,17 @@ export default function Home() {
     };
 
     if (meteoData2) {
-      const newForecastData = meteoData2.hourly.temperature_2m.map((high: number, index: number) => ({
-        weather: hashMap[String(meteoData2.hourly.weather_code[index])],
-        temperature: Math.round(meteoData2.hourly.temperature_2m[index]),
-        time: `${index}:00`
+      const newForecastData = meteoData2.hourly.temperature_2m.slice(0,24).map((high: number, index: number) => ({
+        weather: hashMap[String(meteoData2.hourly.weather_code[4+ getCurrentEasternTimeHour() + index])],
+        temperature: Math.round(meteoData2.hourly.temperature_2m[4+ getCurrentEasternTimeHour() + index]),
+        time: `${(getCurrentEasternTimeHour()+1 + index) % 24}:00`
       }));
   
       setHourlyForecastData(newForecastData);
     }
   }, [meteoData2]);
 
-  //useEffect for current
+  //get Info for current
   let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
     "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
     "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
@@ -197,8 +203,8 @@ const convertTime = (time: String) => {
       <DateDisplay/>
 
       <CityDisplay
-        city = {"Dublin"}
-        stateOrCountry = {"Ireland"}/>
+        city = {weatherData?.name || 'New York'}
+        stateOrCountry = {weatherData?.sys?.country || 'US'}/>
       
 
       <HourlyForecast
