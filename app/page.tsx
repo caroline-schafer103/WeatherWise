@@ -7,13 +7,11 @@ import Navbar from "./components/Navbar";
 import CityDisplay from "./components/CityDisplay";
 import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
-<<<<<<< HEAD
-=======
 import UseLocalStorage from "./UseLocalStorage";
 
->>>>>>> Design
 import React, { useState, useEffect } from "react";
 import getCurrentEasternTimeHour from "../backend/time"
+import DailyWeather from "../backend/sevenDay"
 export default function Home() {
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -149,7 +147,7 @@ export default function Home() {
       chanceOfRain = meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
       wind =  meteoData3.current_weather.windspeed;
   }
-
+  
   
   const [isFahrenheit, setIsFahrenheit] = UseLocalStorage("isFahrenheit", true);
   const [isMilitary, setIsMilitary] = UseLocalStorage("isMilitary", true);
