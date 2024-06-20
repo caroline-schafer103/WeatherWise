@@ -8,10 +8,15 @@ import CityDisplay from "./components/CityDisplay";
 import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
 import UseLocalStorage from "./UseLocalStorage";
+import AskNotificationPermission from "./AskNotificationPermission";
+import NotifyUser from "./NotifyUser";
 
 import React, { useState, useEffect } from "react";
 import getCurrentEasternTimeHour from "../backend/time"
 import DailyWeather from "../backend/sevenDay"
+
+
+
 export default function Home() {
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -154,7 +159,6 @@ export default function Home() {
 
   const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsFahrenheit(e.target.value == "fahrenheit");
-
   }
 
   const convertTemp = (temp: number) => {
@@ -170,6 +174,7 @@ export default function Home() {
 
 const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
   setIsMilitary(e.target.value === "military")
+
 }
 
 const convertTime = (time: String) => {
@@ -193,6 +198,19 @@ const convertTime = (time: String) => {
     return `${hour}${m}`;
   }
 }
+
+const [notificationPermission, setNotificationPermission] = useState(
+      typeof Notification !== 'undefined' ? Notification.permission : 'denied'
+  )  ;
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('/service-worker.js')
+        .then((registration) => console.log('scope is: ', registration.scope));
+    }
+  }, []);
+
 
   return (
     <main>
@@ -227,7 +245,10 @@ const convertTime = (time: String) => {
         isFahrenheit = {isFahrenheit}
         handleTempChange = {handleTempChange}
         isMilitary = {isMilitary}
-        handleTimeChange = {handleTimeChange}/>
+        handleTimeChange = {handleTimeChange}
+        askNotificationPermission={AskNotificationPermission}
+        notificationPermission= {notificationPermission}
+        />
 
       
     </main>

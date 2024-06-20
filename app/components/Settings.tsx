@@ -1,14 +1,17 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
 import { ChangeEvent } from "react";
+import NotifyUser from '../NotifyUser';
 
 interface SettingsProps {
     handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
     isFahrenheit: boolean; 
     handleTimeChange: (event: ChangeEvent<HTMLInputElement>) => void;
     isMilitary: boolean; 
+    notificationPermission: string;
+    askNotificationPermission: () => void; 
 }
 
 interface TempProps {
@@ -21,13 +24,20 @@ interface TimeProps {
     isMilitary: boolean; 
 }
 
+interface NotificationProps {
+    notificationPermission: string;
+    askNotificationPermission: () => void; 
+}
 
-const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isMilitary, handleTimeChange }) => {
+
+const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isMilitary, handleTimeChange, notificationPermission, askNotificationPermission }) => {
     return (
         <div className = "settingsContainer">
             <h1>Settings</h1>
             <hr/>
-            <NotificationSetting/>
+            <NotificationSetting
+                notificationPermission= {notificationPermission}
+                askNotificationPermission={askNotificationPermission}/>
             <hr/>
             <TemperatureSetting
                 isFahrenheit = {isFahrenheit}
@@ -104,11 +114,29 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
     )
 }
 
-const NotificationSetting = () => {
+const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermission, askNotificationPermission }) => {
+
+    // useEffect(() => {
+    //     const notifyInterval = setInterval(() => {
+    //         if(notificationPermission === 'granted') {
+    //             NotifyUser("Thank you for enabling notifications!");
+    //         }
+    //     }, 10000); // 60000 milliseconds = 1 minute
+
+    //     return () => clearInterval(notifyInterval); // clear interval on unmount
+    // }, [notificationPermission]);
+
     return (
         <div className = "notificationSettingContainer">
             <h2 className = "settingTitle">Notifications</h2>
-            <h2>stuff about notifications here</h2>
+            <label>
+                Enable Notifications:
+                <input
+                    type="checkbox"
+                    checked={notificationPermission === 'granted'}
+                    onChange={() => askNotificationPermission()}
+                />
+            </label>
         </div>
     )
 }
