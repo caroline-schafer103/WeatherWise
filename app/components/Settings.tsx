@@ -44,6 +44,7 @@ const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isM
 }
 
 const TemperatureSetting: React.FC<TempProps> = ({ handleTempChange, isFahrenheit }) => {
+
     
     return (
         <div className = "tempSettingContainer">
@@ -52,6 +53,7 @@ const TemperatureSetting: React.FC<TempProps> = ({ handleTempChange, isFahrenhei
                 <label>
                     <input 
                         type = "radio"
+                        name="temperature"
                         value = "fahrenheit"
                         checked = {isFahrenheit}
                         onChange = {handleTempChange}
@@ -61,6 +63,7 @@ const TemperatureSetting: React.FC<TempProps> = ({ handleTempChange, isFahrenhei
                 <label>
                     <input 
                         type = "radio"
+                        name="temperature"
                         value = "celsius"
                         checked = {!isFahrenheit}
                         onChange = {handleTempChange}
@@ -80,6 +83,7 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
                 <label>
                     <input 
                         type = "radio"
+                        name="time"
                         value = "military"
                         checked = {isMilitary}
                         onChange = {handleTimeChange}
@@ -89,6 +93,7 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
                 <label>
                     <input 
                         type = "radio"
+                        name="time"
                         value = "regular"
                         checked = {!isMilitary}
                         onChange = {handleTimeChange}
