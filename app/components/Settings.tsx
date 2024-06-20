@@ -44,7 +44,6 @@ const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isM
 }
 
 const TemperatureSetting: React.FC<TempProps> = ({ handleTempChange, isFahrenheit }) => {
-
     
     return (
         <div className = "tempSettingContainer">
