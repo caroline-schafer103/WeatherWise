@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import HourlyForecast from "./components/HourlyForecast";
 import WeeklyForecast from "./components/WeeklyForecast";
@@ -7,6 +7,11 @@ import Navbar from "./components/Navbar";
 import CityDisplay from "./components/CityDisplay";
 import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
+<<<<<<< HEAD
+=======
+import UseLocalStorage from "./UseLocalStorage";
+
+>>>>>>> Design
 import React, { useState, useEffect } from "react";
 import getCurrentEasternTimeHour from "../backend/time"
 export default function Home() {
@@ -146,10 +151,12 @@ export default function Home() {
   }
 
   
-  const [isFahrenheit, setIsFahrenheit] = useState(true);
+  const [isFahrenheit, setIsFahrenheit] = UseLocalStorage("isFahrenheit", true);
+  const [isMilitary, setIsMilitary] = UseLocalStorage("isMilitary", true);
 
   const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setIsFahrenheit(e.target.value === "fahrenheit");
+    setIsFahrenheit(e.target.value == "fahrenheit");
+
   }
 
   const convertTemp = (temp: number) => {
@@ -160,11 +167,11 @@ export default function Home() {
         return Math.round((temp - 32) * 5/9);
     }
 }
-  
-const [isMilitary, setIsMilitary] = useState(true);
+
+
 
 const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  setIsMilitary(e.target.value === "military");
+  setIsMilitary(e.target.value === "military")
 }
 
 const convertTime = (time: String) => {
