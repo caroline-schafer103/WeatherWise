@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
 import { ChangeEvent } from "react";
 import NotifyUser from '../NotifyUser';
@@ -116,15 +116,29 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
 
 const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermission, askNotificationPermission }) => {
 
-    // useEffect(() => {
-    //     const notifyInterval = setInterval(() => {
-    //         if(notificationPermission === 'granted') {
-    //             NotifyUser("Thank you for enabling notifications!");
-    //         }
-    //     }, 10000); // 60000 milliseconds = 1 minute
+    const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
 
-    //     return () => clearInterval(notifyInterval); // clear interval on unmount
-    // }, [notificationPermission]);
+  const handleCheckboxChange = () => {
+    if (!areNotificationsEnabled && notificationPermission !== "granted"){
+        askNotificationPermission();
+    }
+
+    setAreNotificationsEnabled(!areNotificationsEnabled);
+    console.log(areNotificationsEnabled);
+  }
+
+    useEffect(() => {
+        const notifyInterval = setInterval(() => {
+            console.log(areNotificationsEnabled)
+            if(notificationPermission === 'granted' && areNotificationsEnabled) {
+                 console.log("running")
+                 console.log(areNotificationsEnabled)
+                NotifyUser("Thank you for enabling notifications!");
+            }
+        }, 10000); 
+
+        return () => clearInterval(notifyInterval); // clear interval on unmount
+    }, [notificationPermission, areNotificationsEnabled]);
 
     return (
         <div className = "notificationSettingContainer">
@@ -133,8 +147,8 @@ const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermissi
                 Enable Notifications:
                 <input
                     type="checkbox"
-                    checked={notificationPermission === 'granted'}
-                    onChange={() => askNotificationPermission()}
+                    checked={areNotificationsEnabled}
+                    onChange={handleCheckboxChange}
                 />
             </label>
         </div>

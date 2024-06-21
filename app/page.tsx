@@ -9,7 +9,6 @@ import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
 import UseLocalStorage from "./UseLocalStorage";
 import AskNotificationPermission from "./AskNotificationPermission";
-import NotifyUser from "./NotifyUser";
 
 import React, { useState, useEffect } from "react";
 import getCurrentEasternTimeHour from "../backend/time"
