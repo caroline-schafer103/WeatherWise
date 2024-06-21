@@ -9,7 +9,7 @@ import DateDisplay from "./components/DateDisplay";
 import WeatherConditions from "./components/WeatherConditions";
 import UseLocalStorage from "./UseLocalStorage";
 import AskNotificationPermission from "./AskNotificationPermission";
-
+import MapComponent from "./components/MapComponent";
 import React, { useState, useEffect } from "react";
 import getCurrentEasternTimeHour from "../backend/time"
 import DailyWeather from "../backend/sevenDay"
@@ -97,6 +97,9 @@ export default function Home() {
       const meteoResponse3 = await fetch(url4);
       const meteoJson3 = await meteoResponse3.json();
       setMeteoData3(meteoJson3);
+
+      
+
     } catch (error) {
       console.error('Error fetching weather data: ', error);
       setError('Error fetching weather data.');
@@ -316,7 +319,7 @@ const [notificationPermission, setNotificationPermission] = useState(
         notificationPermission= {notificationPermission}
         />
 
-      
+      <MapComponent />
     </main>
   );
 }
