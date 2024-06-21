@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
   --foreground-rgb: 0, 0, 0;
   --l1: #e2eafc;
@@ -41,14 +40,13 @@ main {
   align-items: center;
   width: 100%;
   color: var(--d1);
-
 }
 
 nav {
   width: 100%;
 }
 
-.dateDisplayContainer{
+.dateDisplayContainer {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -56,7 +54,7 @@ nav {
   margin-top: 25px;
   padding: 10px;
   color: var(--d2);
-  font-size: 25px; 
+  font-size: 25px;
   letter-spacing: 2px;
 }
 
@@ -75,7 +73,7 @@ nav {
   font-weight: bold;
 }
 
-.stateOrCountry{
+.stateOrCountry {
   color: var(--d3);
   font-size: 40px;
 }
@@ -112,7 +110,7 @@ nav {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  width: 60%;  
+  width: 60%;
 }
 
 .dayCard {
@@ -132,15 +130,13 @@ nav {
   align-items: left;
 }
 
-.dayCard .dayData{
+.dayCard .dayData {
   width: 60%;
   align-items: right;
   display: flex;
   justify-content: space-between;
   padding-top: 10px;
   padding-bottom: 10px;
-  
-  
 }
 
 .dayCard .dayData .data {
@@ -176,7 +172,10 @@ nav {
   width: 100%; /* Ensure the hr takes the full width */
 }
 
-.tempSettingContainer, .timeSettingContainer, .notificationSettingContainer, .colorSettingContainer {
+.tempSettingContainer,
+.timeSettingContainer,
+.notificationSettingContainer,
+.colorSettingContainer {
   display: flex;
   flex-direction: column;
   align-items: left;
@@ -185,8 +184,8 @@ nav {
   padding: 20px;
 }
 
-.settingTitle{
-  font-size: 30px; 
+.settingTitle {
+  font-size: 30px;
   margin-bottom: 10px;
 }
 
@@ -199,7 +198,7 @@ form label {
   padding-right: 15px;
 }
 
-form input[type="radio"] {
+form input[type='radio'] {
   margin-bottom: 10px;
 }
 
@@ -213,7 +212,7 @@ form input[type="radio"] {
 
 .navbar {
   padding: 20px 20px 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-container {
@@ -266,7 +265,7 @@ form input[type="radio"] {
   flex-direction: row; /* Changed from column to row */
   flex-wrap: wrap;
   justify-content: space-around;
-  padding: 20px
+  padding: 20px;
 }
 
 .condition-card {
@@ -300,14 +299,16 @@ form input[type="radio"] {
   color: yellow;
 }
 
-.cloudy, .fog, .thunderstorm, .rain {
+.cloudy,
+.fog,
+.thunderstorm,
+.rain {
   color: #6c757d;
 }
 
 .snow {
   color: white;
 }
-
 
 .tempHot {
   color: #780116;
@@ -318,9 +319,10 @@ form input[type="radio"] {
 }
 
 .tempCold {
-  color: var(--d3)
+  color: var(--d3);
 }
 
-.humidity, .wind{
-  color: var(--d2)
+.humidity,
+.wind {
+  color: var(--d2);
 }
