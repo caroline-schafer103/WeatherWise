@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const UseLocalStorage = (key: string, initialValue: string) => {
+const UseLocalStorage = (key: string, initialValue: string | boolean) => {
   const [storedValue, setStoredValue] = useState(initialValue);
 
   useEffect(() => {
