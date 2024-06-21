@@ -15,7 +15,6 @@ import getCurrentEasternTimeHour from "../backend/time"
 import DailyWeather from "../backend/sevenDay"
 
 
-
 export default function Home() {
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -34,11 +33,75 @@ export default function Home() {
   let precipatation: string = '';
   let chanceOfRain: number = 0;
   let wind: number = 0;
-  
-  //default is NYC
+
+  // Geolocation API to get user's current location
   useEffect(() => {
-    handleSearch('New York');
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          fetchWeatherByCoordinates(latitude, longitude);
+        },
+        (error) => {
+          console.error("Error getting location: ", error);
+
+          // Fallback to default city NYC
+          handleSearch('New York');
+        }
+      );
+    } else {
+      console.error("Geolocation is not supported by this browser.");
+
+      // Fallback to default city NYC
+      handleSearch('New York');
+    }
   }, []);
+
+  const fetchWeatherByCoordinates = async (latitude: number, longitude: number) => {
+    setError('');
+    setWeatherData(null);
+    setMeteoData(null);
+
+    try {
+      const apiKey1 = '9b8505bdc49bc9746c25796f9f06ef67';
+      const url1 = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${apiKey1}`;
+
+      const weatherResponse = await fetch(url1);
+      const weatherJson = await weatherResponse.json();
+
+      if (weatherJson.cod != 200) {
+        setError(weatherJson.message);
+        return;
+      }
+
+      setWeatherData(weatherJson);
+      setCity(weatherJson.name); // Sets city name based on current location
+
+      setHumidity(weatherJson.main.humidity);
+
+      // URL for weekly report
+      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`;
+      const meteoResponse = await fetch(url2);
+      const meteoJson = await meteoResponse.json();
+
+      setMeteoData(meteoJson);
+
+      // URL for hourly report
+      const url3 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=3`;
+      const meteoResponse2 = await fetch(url3);
+      const meteoJson2 = await meteoResponse2.json();
+      setMeteoData2(meteoJson2);
+
+      // URL for current report
+      const url4 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}¤t_weather=true&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=1`;
+      const meteoResponse3 = await fetch(url4);
+      const meteoJson3 = await meteoResponse3.json();
+      setMeteoData3(meteoJson3);
+    } catch (error) {
+      console.error('Error fetching weather data: ', error);
+      setError('Error fetching weather data.');
+    }
+  };
 
   const handleSearch = async (cityParam:string) => {
     setError('');
@@ -89,16 +152,14 @@ export default function Home() {
       console.error('Error fetching weather data:', error);
       setError('Error fetching weather data.');
     }
-
-
-
   };
 
   const handleEnter = (value: string) => {
     setSearch(value);
     setCity(value);
     handleSearch(value);
-  }
+  };
+
   //useEffect for weekly
   useEffect(() => {
     if (meteoData) {
@@ -151,7 +212,7 @@ export default function Home() {
     "99":"Thunderstorm"
   };
 
-  if (meteoData3) {
+  if (meteoData3 && meteoData3.current_weather) {
       temperature= Math.round(meteoData3.current_weather.temperature);
       precipatation = hashMap[String(meteoData3.current_weather.weathercode)];
       chanceOfRain = meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
@@ -225,8 +286,8 @@ const [notificationPermission, setNotificationPermission] = useState(
       <DateDisplay/>
 
       <CityDisplay
-        city = {weatherData?.name || 'New York'}
-        stateOrCountry = {weatherData?.sys?.country || 'US'}/>
+        city = {weatherData?.name || ''}
+        stateOrCountry = {weatherData?.sys?.country || ''}/>
       
 
       <HourlyForecast
