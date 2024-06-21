@@ -1,17 +1,16 @@
-export async function getWeatherData(){
-    // Call the API or read from a file, etc.
-    // Return an object with the properties
-    return {
-        high: 90,
-        low: 20,
-        current: 60,
-        condition: "rain",
-        timeOfRain: "3PM"
-    }
+export async function getWeatherData() {
+  // Call the API or read from a file, etc.
+  // Return an object with the properties
+  return {
+    high: 90,
+    low: 20,
+    current: 60,
+    condition: 'rain',
+    timeOfRain: '3PM',
+  };
 }
 
-
-//The weather 
+//The weather
 //Rain and time
 //High and low
 //Weather conditions
