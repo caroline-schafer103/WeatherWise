@@ -33,9 +33,7 @@ export default function HourlyWeather() {
 
       const latitude = weatherJson.coord.lat;
       const longitude = weatherJson.coord.lon;
-      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph`
-
-;
+      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph`;
 
       const meteoResponse = await fetch(url2);
       const meteoJson = await meteoResponse.json();
@@ -68,9 +66,14 @@ export default function HourlyWeather() {
           <ul>
             {meteoData.hourly.temperature_2m.map((temp, index) => (
               <li key={index}>
-                <p>Hour {index}:00 : {temp}°F</p>
+                <p>
+                  Hour {index}:00 : {temp}°F
+                </p>
                 <p>Weather Code: {meteoData.hourly.weather_code[index]}</p>
-                <p>Precipitation Probability: {meteoData.hourly.precipitation_probability[index]}</p>
+                <p>
+                  Precipitation Probability:{' '}
+                  {meteoData.hourly.precipitation_probability[index]}
+                </p>
                 <p>Wind Speed: {meteoData.hourly.wind_speed_10m[index]}</p>
               </li>
             ))}
@@ -78,7 +81,9 @@ export default function HourlyWeather() {
         </div>
       )}
 
-      {!weatherData && !meteoData && <p>Enter a city name to get weather information</p>}
+      {!weatherData && !meteoData && (
+        <p>Enter a city name to get weather information</p>
+      )}
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function DailyWeather() {
 
       const latitude = weatherJson.coord.lat;
       const longitude = weatherJson.coord.lon;
-      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`
+      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`;
 
       const meteoResponse = await fetch(url2);
       const meteoJson = await meteoResponse.json();
@@ -47,10 +47,12 @@ export default function DailyWeather() {
   return (
     <div>
       <h1>Daily Weather Information</h1>
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        handleSearch(city);
-      }}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSearch(city);
+        }}
+      >
         <input
           type="text"
           value={city}
@@ -71,13 +73,18 @@ export default function DailyWeather() {
               <p>High: {high}°F</p>
               <p>Low: {meteoData.daily.temperature_2m_min[index]}°F</p>
               <p>Weather Code: {meteoData.daily.weather_code[index]}</p>
-              <p>Precipitation Chance: {meteoData.daily.precipitation_probability_max[index]}%</p>
+              <p>
+                Precipitation Chance:{' '}
+                {meteoData.daily.precipitation_probability_max[index]}%
+              </p>
             </div>
           ))}
         </div>
       )}
 
-      {!weatherData && !meteoData && <p>Enter a city name to get weather information</p>}
+      {!weatherData && !meteoData && (
+        <p>Enter a city name to get weather information</p>
+      )}
     </div>
   );
 }
