@@ -1,19 +1,18 @@
 'use client';
 
-import HourlyForecast from "./components/HourlyForecast";
-import WeeklyForecast from "./components/WeeklyForecast";
-import Settings from "./components/Settings";
-import Navbar from "./components/Navbar";
-import CityDisplay from "./components/CityDisplay";
-import DateDisplay from "./components/DateDisplay";
-import WeatherConditions from "./components/WeatherConditions";
-import UseLocalStorage from "./UseLocalStorage";
-import AskNotificationPermission from "./AskNotificationPermission";
+import HourlyForecast from './components/HourlyForecast';
+import WeeklyForecast from './components/WeeklyForecast';
+import Settings from './components/Settings';
+import Navbar from './components/Navbar';
+import CityDisplay from './components/CityDisplay';
+import DateDisplay from './components/DateDisplay';
+import WeatherConditions from './components/WeatherConditions';
+import UseLocalStorage from './UseLocalStorage';
+import AskNotificationPermission from './AskNotificationPermission';
 
-import React, { useState, useEffect } from "react";
-import getCurrentEasternTimeHour from "../backend/time"
-import DailyWeather from "../backend/sevenDay"
-
+import React, { useState, useEffect } from 'react';
+import getCurrentEasternTimeHour from '../backend/time';
+import DailyWeather from '../backend/sevenDay';
 
 export default function Home() {
   const [search, setSearch] = useState('');
@@ -43,21 +42,24 @@ export default function Home() {
           fetchWeatherByCoordinates(latitude, longitude);
         },
         (error) => {
-          console.error("Error getting location: ", error);
+          console.error('Error getting location: ', error);
 
           // Fallback to default city NYC
           handleSearch('New York');
         }
       );
     } else {
-      console.error("Geolocation is not supported by this browser.");
+      console.error('Geolocation is not supported by this browser.');
 
       // Fallback to default city NYC
       handleSearch('New York');
     }
   }, []);
 
-  const fetchWeatherByCoordinates = async (latitude: number, longitude: number) => {
+  const fetchWeatherByCoordinates = async (
+    latitude: number,
+    longitude: number
+  ) => {
     setError('');
     setWeatherData(null);
     setMeteoData(null);
@@ -103,7 +105,7 @@ export default function Home() {
     }
   };
 
-  const handleSearch = async (cityParam:string) => {
+  const handleSearch = async (cityParam: string) => {
     setError('');
     setWeatherData(null);
     setMeteoData(null);
@@ -131,7 +133,7 @@ export default function Home() {
       const longitude = weatherJson.coord.lon;
       setHumidity(weatherJson.main.humidity);
       //url2 is for weekly report
-      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`
+      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`;
       const meteoResponse = await fetch(url2);
       const meteoJson = await meteoResponse.json();
 
@@ -163,111 +165,186 @@ export default function Home() {
   //useEffect for weekly
   useEffect(() => {
     if (meteoData) {
-      let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
-        "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
-        "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
-        "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
-        "99":"Thunderstorm"
+      let hashMap: { [key: string]: string } = {
+        '0': 'Clear Sky',
+        '1': 'Clear Sky',
+        '2': 'Cloudy',
+        '3': 'Cloudy',
+        '45': 'Fog',
+        '48': 'Fog',
+        '51': 'Rain',
+        '53': 'Rain',
+        '55': 'Rain',
+        '61': 'Rain',
+        '63': 'Rain',
+        '65': 'Rain',
+        '66': 'Rain',
+        '67': 'Rain',
+        '71': 'Snow',
+        '73': 'Snow',
+        '75': 'Snow',
+        '77': 'Snow',
+        '80': 'Rain',
+        '81': 'Rain',
+        '82': 'Rain',
+        '85': 'Snow',
+        '86': 'Snow',
+        '95': 'Thunderstorm',
+        '96': 'Thunderstorm',
+        '99': 'Thunderstorm',
       };
 
-      const month = new Date().toLocaleString('default',{month:'long'});
+      const month = new Date().toLocaleString('default', { month: 'long' });
       const currentDay = new Date().getDate();
-      const newForecastData = meteoData.daily.temperature_2m_max.map((high: number, index: number) => ({
-        day: month + " " + String(currentDay+index),
-        high: Math.round(high),
-        low: Math.round(meteoData.daily.temperature_2m_min[index]),
-        weather: hashMap[String(meteoData.daily.weather_code[index])],
-        chanceOfRain: meteoData.daily.precipitation_probability_max[index]
-      }));
-  
+      const newForecastData = meteoData.daily.temperature_2m_max.map(
+        (high: number, index: number) => ({
+          day: month + ' ' + String(currentDay + index),
+          high: Math.round(high),
+          low: Math.round(meteoData.daily.temperature_2m_min[index]),
+          weather: hashMap[String(meteoData.daily.weather_code[index])],
+          chanceOfRain: meteoData.daily.precipitation_probability_max[index],
+        })
+      );
+
       setWeeklyForecastData(newForecastData);
     }
   }, [meteoData]);
-  
+
   //useEffect for hourly
   useEffect(() => {
-    let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
-      "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
-      "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
-      "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
-      "99":"Thunderstorm"
+    let hashMap: { [key: string]: string } = {
+      '0': 'Clear Sky',
+      '1': 'Clear Sky',
+      '2': 'Cloudy',
+      '3': 'Cloudy',
+      '45': 'Fog',
+      '48': 'Fog',
+      '51': 'Rain',
+      '53': 'Rain',
+      '55': 'Rain',
+      '61': 'Rain',
+      '63': 'Rain',
+      '65': 'Rain',
+      '66': 'Rain',
+      '67': 'Rain',
+      '71': 'Snow',
+      '73': 'Snow',
+      '75': 'Snow',
+      '77': 'Snow',
+      '80': 'Rain',
+      '81': 'Rain',
+      '82': 'Rain',
+      '85': 'Snow',
+      '86': 'Snow',
+      '95': 'Thunderstorm',
+      '96': 'Thunderstorm',
+      '99': 'Thunderstorm',
     };
 
     if (meteoData2) {
-      const newForecastData = meteoData2.hourly.temperature_2m.slice(0,24).map((high: number, index: number) => ({
-        weather: hashMap[String(meteoData2.hourly.weather_code[4+ getCurrentEasternTimeHour() + index])],
-        temperature: Math.round(meteoData2.hourly.temperature_2m[4+ getCurrentEasternTimeHour() + index]),
-        time: `${(getCurrentEasternTimeHour()+1 + index) % 24}:00`
-      }));
-  
+      const newForecastData = meteoData2.hourly.temperature_2m
+        .slice(0, 24)
+        .map((high: number, index: number) => ({
+          weather:
+            hashMap[
+              String(
+                meteoData2.hourly.weather_code[
+                  4 + getCurrentEasternTimeHour() + index
+                ]
+              )
+            ],
+          temperature: Math.round(
+            meteoData2.hourly.temperature_2m[
+              4 + getCurrentEasternTimeHour() + index
+            ]
+          ),
+          time: `${(getCurrentEasternTimeHour() + 1 + index) % 24}:00`,
+        }));
+
       setHourlyForecastData(newForecastData);
     }
   }, [meteoData2]);
 
   //get Info for current
-  let hashMap:{[key:string]:string} = {"0":"Clear Sky","1":"Clear Sky","2":"Cloudy","3":"Cloudy","45":"Fog",
-    "48":"Fog","51":"Rain","53":"Rain","55":"Rain","61":"Rain","63":"Rain","65":"Rain",
-    "66":"Rain","67":"Rain","71":"Snow","73":"Snow","75":"Snow","77":"Snow","80":"Rain",
-    "81":"Rain","82":"Rain","85":"Snow","86":"Snow","95":"Thunderstorm","96":"Thunderstorm",
-    "99":"Thunderstorm"
+  let hashMap: { [key: string]: string } = {
+    '0': 'Clear Sky',
+    '1': 'Clear Sky',
+    '2': 'Cloudy',
+    '3': 'Cloudy',
+    '45': 'Fog',
+    '48': 'Fog',
+    '51': 'Rain',
+    '53': 'Rain',
+    '55': 'Rain',
+    '61': 'Rain',
+    '63': 'Rain',
+    '65': 'Rain',
+    '66': 'Rain',
+    '67': 'Rain',
+    '71': 'Snow',
+    '73': 'Snow',
+    '75': 'Snow',
+    '77': 'Snow',
+    '80': 'Rain',
+    '81': 'Rain',
+    '82': 'Rain',
+    '85': 'Snow',
+    '86': 'Snow',
+    '95': 'Thunderstorm',
+    '96': 'Thunderstorm',
+    '99': 'Thunderstorm',
   };
 
   if (meteoData3 && meteoData3.current_weather) {
-      temperature= Math.round(meteoData3.current_weather.temperature);
-      precipatation = hashMap[String(meteoData3.current_weather.weathercode)];
-      chanceOfRain = meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
-      wind =  meteoData3.current_weather.windspeed;
+    temperature = Math.round(meteoData3.current_weather.temperature);
+    precipatation = hashMap[String(meteoData3.current_weather.weathercode)];
+    chanceOfRain =
+      meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
+    wind = meteoData3.current_weather.windspeed;
   }
-  
-  
-  const [isFahrenheit, setIsFahrenheit] = UseLocalStorage("isFahrenheit", true);
-  const [isMilitary, setIsMilitary] = UseLocalStorage("isMilitary", true);
+
+  const [isFahrenheit, setIsFahrenheit] = UseLocalStorage('isFahrenheit', true);
+  const [isMilitary, setIsMilitary] = UseLocalStorage('isMilitary', true);
 
   const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setIsFahrenheit(e.target.value == "fahrenheit");
-  }
+    setIsFahrenheit(e.target.value == 'fahrenheit');
+  };
 
   const convertTemp = (temp: number) => {
     if (isFahrenheit) {
-        return Math.round(temp);
+      return Math.round(temp);
+    } else {
+      return Math.round(((temp - 32) * 5) / 9);
     }
-    else {
-        return Math.round((temp - 32) * 5/9);
-    }
-}
+  };
 
+  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIsMilitary(e.target.value === 'military');
+  };
 
-
-const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  setIsMilitary(e.target.value === "military")
-
-}
-
-const convertTime = (time: String) => {
-  if (isMilitary) {
-    return time;
-  }
-  else {
-    let hourString = time.substring(0, 2); 
-    let hour = parseInt(hourString, 10);
-    let m = ""
-    if (hour > 12) {
-      hour = hour - 12;
-      m = "PM" 
-    }
-    else {
-      m = "AM"
-      if (hour == 0){
-        hour = 12;
+  const convertTime = (time: String) => {
+    if (isMilitary) {
+      return time;
+    } else {
+      let hourString = time.substring(0, 2);
+      let hour = parseInt(hourString, 10);
+      let m = '';
+      if (hour > 12) {
+        hour = hour - 12;
+        m = 'PM';
+      } else {
+        m = 'AM';
+        if (hour == 0) {
+          hour = 12;
+        }
       }
+      return `${hour}${m}`;
     }
-    return `${hour}${m}`;
-  }
-}
+  };
 
-const [notificationPermission, setNotificationPermission] = useState(
-      typeof Notification !== 'undefined' ? Notification.permission : 'denied'
-  )  ;
+  const [notificationPermission, setNotificationPermission] = useState(
+    typeof Notification !== 'undefined' ? Notification.permission : 'denied'
+  );
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -277,46 +354,43 @@ const [notificationPermission, setNotificationPermission] = useState(
     }
   }, []);
 
-
   return (
     <main>
-
       <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
 
-      <DateDisplay/>
+      <DateDisplay />
 
       <CityDisplay
-        city = {weatherData?.name || ''}
-        stateOrCountry = {weatherData?.sys?.country || ''}/>
-      
+        city={weatherData?.name || ''}
+        stateOrCountry={weatherData?.sys?.country || ''}
+      />
 
       <HourlyForecast
         forecastData={hourlyforecastData}
-        isFahrenheit = {isFahrenheit}
-        convertTemp = {convertTemp}
-        convertTime = {convertTime}
+        isFahrenheit={isFahrenheit}
+        convertTemp={convertTemp}
+        convertTime={convertTime}
       />
-      <WeatherConditions 
-        temperature = {temperature}
-        precipatation = {precipatation}
-        chanceOfRain = {chanceOfRain}
-        wind = {wind}
-        humidity = {humidity} />
+      <WeatherConditions
+        temperature={temperature}
+        precipatation={precipatation}
+        chanceOfRain={chanceOfRain}
+        wind={wind}
+        humidity={humidity}
+      />
       <WeeklyForecast
         weeklyForecastData={weeklyforecastData}
-        isFahrenheit = {isFahrenheit}
-        convertTemp = {convertTemp}
+        isFahrenheit={isFahrenheit}
+        convertTemp={convertTemp}
       />
       <Settings
-        isFahrenheit = {isFahrenheit}
-        handleTempChange = {handleTempChange}
-        isMilitary = {isMilitary}
-        handleTimeChange = {handleTimeChange}
+        isFahrenheit={isFahrenheit}
+        handleTempChange={handleTempChange}
+        isMilitary={isMilitary}
+        handleTimeChange={handleTimeChange}
         askNotificationPermission={AskNotificationPermission}
-        notificationPermission= {notificationPermission}
-        />
-
-      
+        notificationPermission={notificationPermission}
+      />
     </main>
   );
 }

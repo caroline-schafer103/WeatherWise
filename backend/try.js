@@ -1,5 +1,5 @@
 function greet() {
-    return 4;
+  return 4;
 }
-  
-  module.exports = greet;
+
+module.exports = greet;

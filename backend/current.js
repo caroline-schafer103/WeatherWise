@@ -67,12 +67,20 @@ export default function CurrentWeather() {
           <p>Temperature: {meteoData.current_weather.temperature}°F</p>
           <p>Weather Code: {meteoData.current_weather.weathercode}</p>
           <p>Wind Speed: {meteoData.current_weather.windspeed} mph</p>
-          <p>Precipitation: {meteoData.current_weather.precipitation !== undefined ? meteoData.current_weather.precipitation : 0} inches</p>
+          <p>
+            Precipitation:{' '}
+            {meteoData.current_weather.precipitation !== undefined
+              ? meteoData.current_weather.precipitation
+              : 0}{' '}
+            inches
+          </p>
           <p>Humidity: {weatherData.main.humidity} %</p>
         </div>
       )}
 
-      {!weatherData && !meteoData && <p>Enter a city name to get weather information</p>}
+      {!weatherData && !meteoData && (
+        <p>Enter a city name to get weather information</p>
+      )}
     </div>
   );
 }
