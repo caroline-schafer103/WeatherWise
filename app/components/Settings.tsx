@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
+import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ChangeEvent } from "react";
 import NotifyUser from '../NotifyUser';
+
 
 interface SettingsProps {
     handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
@@ -25,6 +25,7 @@ interface TimeProps {
 }
 
 interface NotificationProps {
+    isFahrenheit: boolean;
     notificationPermission: string;
     askNotificationPermission: () => void; 
 }
@@ -37,7 +38,8 @@ const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isM
             <hr/>
             <NotificationSetting
                 notificationPermission= {notificationPermission}
-                askNotificationPermission={askNotificationPermission}/>
+                askNotificationPermission={askNotificationPermission}
+                isFahrenheit = {isFahrenheit}/>
             <hr/>
             <TemperatureSetting
                 isFahrenheit = {isFahrenheit}
@@ -114,18 +116,24 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
     )
 }
 
-const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermission, askNotificationPermission }) => {
+const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermission, askNotificationPermission, isFahrenheit }) => {
 
     const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
+    const [currentTemp, setCurrentTemp] = useState(areNotificationsEnabled);
+    const [highsAndLows, setHighsAndLows] = useState(areNotificationsEnabled);
+    const [currentConditions, setCurrentConditions] = useState(areNotificationsEnabled);
+    const [nextRain, setNextRain] = useState(areNotificationsEnabled);
 
   const handleCheckboxChange = () => {
     if (!areNotificationsEnabled && notificationPermission !== "granted"){
         askNotificationPermission();
     }
-
     setAreNotificationsEnabled(!areNotificationsEnabled);
-    console.log(areNotificationsEnabled);
   }
+
+  const handleCustomizationChange = (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => () => {
+        setCheckboxState((prevState: boolean) => !prevState);
+    }
 
     useEffect(() => {
         const notifyInterval = setInterval(() => {
@@ -133,12 +141,12 @@ const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermissi
             if(notificationPermission === 'granted' && areNotificationsEnabled) {
                  console.log("running")
                  console.log(areNotificationsEnabled)
-                NotifyUser("Thank you for enabling notifications!");
+                NotifyUser(currentConditions, currentTemp, highsAndLows, nextRain, isFahrenheit);
             }
         }, 10000); 
 
         return () => clearInterval(notifyInterval); // clear interval on unmount
-    }, [notificationPermission, areNotificationsEnabled]);
+    }, [notificationPermission, areNotificationsEnabled, currentTemp, highsAndLows, currentConditions, nextRain, isFahrenheit]);
 
     return (
         <div className = "notificationSettingContainer">
@@ -151,9 +159,41 @@ const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermissi
                     onChange={handleCheckboxChange}
                 />
             </label>
-        </div>
-    )
-}
+            <label>
+                Show Current Temperature:
+                <input
+                type="checkbox"
+                checked={currentTemp}
+                onChange = {handleCustomizationChange(setCurrentTemp)}
+                />
+            </label>
+            <label>
+                Show Highs and Lows:
+                <input
+                type="checkbox"
+                checked={highsAndLows}
+                onChange = {handleCustomizationChange(setHighsAndLows)}
+                />
+            </label>
+            <label>
+                Show Current Conditions:
+                <input
+                type="checkbox"
+                checked={currentConditions}
+                onChange = {handleCustomizationChange(setCurrentConditions)}
+                />
+            </label>
+            <label>
+                Show Next Rain:
+                <input
+                type="checkbox"
+                checked={nextRain}
+                onChange = {handleCustomizationChange(setNextRain)}
+                />
+            </label>
+            </div>
+        );
+        }
 
 const ColorSetting = () => {
     return (
