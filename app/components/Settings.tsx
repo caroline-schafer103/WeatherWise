@@ -1,13 +1,8 @@
 'use client';
 
-<<<<<<< HEAD
-import React, { useEffect, useState, createContext, useContext } from 'react';
-import { ChangeEvent } from "react";
-=======
 import React, { useEffect, useState } from 'react';
 import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
 import { ChangeEvent } from 'react';
->>>>>>> 92179bbcf28bd60019f47fde85a2d828ddf4f387
 import NotifyUser from '../NotifyUser';
 
 
@@ -31,14 +26,9 @@ interface TimeProps {
 }
 
 interface NotificationProps {
-<<<<<<< HEAD
     isFahrenheit: boolean;
     notificationPermission: string;
     askNotificationPermission: () => void; 
-=======
-  notificationPermission: string;
-  askNotificationPermission: () => void;
->>>>>>> 92179bbcf28bd60019f47fde85a2d828ddf4f387
 }
 
 const Settings: React.FC<SettingsProps> = ({
@@ -56,6 +46,7 @@ const Settings: React.FC<SettingsProps> = ({
       <NotificationSetting
         notificationPermission={notificationPermission}
         askNotificationPermission={askNotificationPermission}
+                isFahrenheit = {isFahrenheit}
       />
       <hr />
       <TemperatureSetting
@@ -69,31 +60,10 @@ const Settings: React.FC<SettingsProps> = ({
       />
       <hr />
 
-<<<<<<< HEAD
-const Settings: React.FC<SettingsProps> = ({ handleTempChange, isFahrenheit, isMilitary, handleTimeChange, notificationPermission, askNotificationPermission }) => {
-    return (
-        <div className = "settingsContainer">
-            <h1>Settings</h1>
-            <hr/>
-            <NotificationSetting
-                notificationPermission= {notificationPermission}
-                askNotificationPermission={askNotificationPermission}
-                isFahrenheit = {isFahrenheit}/>
-            <hr/>
-            <TemperatureSetting
-                isFahrenheit = {isFahrenheit}
-                handleTempChange = {handleTempChange}/>
-            <hr/>
-            <TimeSetting
-                isMilitary={isMilitary}
-                handleTimeChange={handleTimeChange} />
-            <hr/>
-=======
       <ColorSetting />
     </div>
   );
 };
->>>>>>> 92179bbcf28bd60019f47fde85a2d828ddf4f387
 
 const TemperatureSetting: React.FC<TempProps> = ({
   handleTempChange,
@@ -158,28 +128,21 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
   );
 };
 
-<<<<<<< HEAD
-const NotificationSetting: React.FC<NotificationProps> = ({ notificationPermission, askNotificationPermission, isFahrenheit }) => {
-
-    const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
+const NotificationSetting: React.FC<NotificationProps> = ({
+  notificationPermission,
+  askNotificationPermission, isFahrenheit,
+}) => {
+  const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
     const [currentTemp, setCurrentTemp] = useState(areNotificationsEnabled);
     const [highsAndLows, setHighsAndLows] = useState(areNotificationsEnabled);
     const [currentConditions, setCurrentConditions] = useState(areNotificationsEnabled);
     const [nextRain, setNextRain] = useState(areNotificationsEnabled);
-=======
-const NotificationSetting: React.FC<NotificationProps> = ({
-  notificationPermission,
-  askNotificationPermission,
-}) => {
-  const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
->>>>>>> 92179bbcf28bd60019f47fde85a2d828ddf4f387
 
   const handleCheckboxChange = () => {
     if (!areNotificationsEnabled && notificationPermission !== 'granted') {
       askNotificationPermission();
     }
     setAreNotificationsEnabled(!areNotificationsEnabled);
-<<<<<<< HEAD
   }
 
   const handleCustomizationChange = (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => () => {
@@ -245,38 +208,6 @@ const NotificationSetting: React.FC<NotificationProps> = ({
             </div>
         );
         }
-=======
-    console.log(areNotificationsEnabled);
-  };
-
-  useEffect(() => {
-    const notifyInterval = setInterval(() => {
-      console.log(areNotificationsEnabled);
-      if (notificationPermission === 'granted' && areNotificationsEnabled) {
-        console.log('running');
-        console.log(areNotificationsEnabled);
-        NotifyUser('Thank you for enabling notifications!');
-      }
-    }, 10000);
-
-    return () => clearInterval(notifyInterval); // clear interval on unmount
-  }, [notificationPermission, areNotificationsEnabled]);
-
-  return (
-    <div className="notificationSettingContainer">
-      <h2 className="settingTitle">Notifications</h2>
-      <label>
-        Enable Notifications:
-        <input
-          type="checkbox"
-          checked={areNotificationsEnabled}
-          onChange={handleCheckboxChange}
-        />
-      </label>
-    </div>
-  );
-};
->>>>>>> 92179bbcf28bd60019f47fde85a2d828ddf4f387
 
 const ColorSetting = () => {
   return (
