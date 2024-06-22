@@ -1,38 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useState } from "react";
 
-const UseLocalStorage = (key: string, initialValue: string | boolean) => {
-  const [storedValue, setStoredValue] = useState(initialValue);
-
-  useEffect(() => {
+export default function useLocalStorage<T>(key: string, initialValue: T) {
+  const [state, setState] = useState(() => {
     try {
-      // Get from local storage by key
-      const item = window.localStorage.getItem(key);
-      // Parse stored json or if none return initialValue
-      const value = item ? JSON.parse(item) : initialValue;
-      setStoredValue(value);
+      // Check if window is defined (it won't be during server-side rendering or in a Node.js environment)
+      if (typeof window !== 'undefined') {
+        const value = window.localStorage.getItem(key);
+        return value ? JSON.parse(value) : initialValue;
+      } else {
+        return initialValue;
+      }
     } catch (error) {
-      // If error also return initialValue
       console.log(error);
-      setStoredValue(initialValue);
+      return initialValue;
     }
-  }, [key, initialValue]);
+  });
 
-  const setValue = (value: any) => {
+  const setValue = (value: T) => {
     try {
-      // Allow value to be a function so we have same API as useState
-      const valueToStore =
-        value instanceof Function ? value(storedValue) : value;
-      // Save state
-      setStoredValue(valueToStore);
-      // Save to local storage
-      window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      const valueToStore = value instanceof Function ? value(state) : value;
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      }
+      setState(value);
     } catch (error) {
-      // A more advanced implementation would handle the error case
       console.log(error);
     }
-  };
+  }
 
-  return [storedValue, setValue];
-};
-
-export default UseLocalStorage;
+  return [state, setValue];
+}

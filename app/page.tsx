@@ -7,7 +7,7 @@ import Navbar from './components/Navbar';
 import CityDisplay from './components/CityDisplay';
 import DateDisplay from './components/DateDisplay';
 import WeatherConditions from './components/WeatherConditions';
-import UseLocalStorage from './UseLocalStorage';
+import useLocalStorage from './useLocalStorage';
 import AskNotificationPermission from './AskNotificationPermission';
 
 import React, { useState, useEffect } from 'react';
@@ -303,10 +303,11 @@ export default function Home() {
     wind = meteoData3.current_weather.windspeed;
   }
 
-  const [isFahrenheit, setIsFahrenheit] = useState<boolean>(true);
-  const [isMilitary, setIsMilitary] = useState<boolean>(true);
+  const [isFahrenheit, setIsFahrenheit] = useLocalStorage("isFahrenheit", true);
+  const [isMilitary, setIsMilitary] = useLocalStorage("isMilitary", true);
 
   const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // e.preventDefault();
     setIsFahrenheit(e.target.value == 'fahrenheit');
   };
 
@@ -319,6 +320,7 @@ export default function Home() {
   };
 
   const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // e.preventDefault();
     setIsMilitary(e.target.value === 'military');
   };
 
