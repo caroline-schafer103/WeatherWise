@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 export default function useLocalStorage<T>(key: string, initialValue: T) {
   const [state, setState] = useState(() => {
@@ -26,7 +26,7 @@ export default function useLocalStorage<T>(key: string, initialValue: T) {
     } catch (error) {
       console.log(error);
     }
-  }
+  };
 
   return [state, setValue];
 }

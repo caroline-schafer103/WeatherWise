@@ -303,8 +303,8 @@ export default function Home() {
     wind = meteoData3.current_weather.windspeed;
   }
 
-  const [isFahrenheit, setIsFahrenheit] = useLocalStorage("isFahrenheit", true);
-  const [isMilitary, setIsMilitary] = useLocalStorage("isMilitary", true);
+  const [isFahrenheit, setIsFahrenheit] = useLocalStorage('isFahrenheit', true);
+  const [isMilitary, setIsMilitary] = useLocalStorage('isMilitary', true);
 
   const handleTempChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // e.preventDefault();
