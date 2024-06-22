@@ -5,4 +5,3 @@ self.addEventListener('install', () => {
 self.addEventListener('activate', () => {
   console.log('service worker activated');
 });
-
