@@ -139,7 +139,13 @@ const NotificationSetting: React.FC<NotificationProps> = ({
     areNotificationsEnabled
   );
   const [nextRain, setNextRain] = useState(areNotificationsEnabled);
+  let inputElement = document.querySelector('.search-input');
 
+  let cityName = "New York";//default
+  if (inputElement !== null) {
+    cityName = (inputElement as HTMLInputElement).value;
+    // Use inputValue...
+  } 
   const handleCheckboxChange = () => {
     if (!areNotificationsEnabled && notificationPermission !== 'granted') {
       askNotificationPermission();
@@ -163,7 +169,8 @@ const NotificationSetting: React.FC<NotificationProps> = ({
           currentTemp,
           highsAndLows,
           nextRain,
-          isFahrenheit
+          isFahrenheit,
+          cityName
         );
       }
     }, 10000);

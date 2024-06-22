@@ -12,8 +12,7 @@ import AskNotificationPermission from './AskNotificationPermission';
 import MapComponent from "./components/MapComponent";
 import React, { useState, useEffect } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
-import DailyWeather from '../backend/sevenDay';
-
+import NotifyUser from './NotifyUser';
 export default function Home() {
   const [search, setSearch] = useState('');
   const [city, setCity] = useState('');
@@ -163,6 +162,7 @@ export default function Home() {
     setSearch(value);
     setCity(value);
     handleSearch(value);
+    NotifyUser(false,false,false,false,false,value);
   };
 
   //useEffect for weekly

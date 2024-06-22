@@ -7,9 +7,15 @@ export default async function NotifyUser(
   displayCurrent: boolean,
   displayHighLow: boolean,
   displayNextRain: boolean,
-  isFahrenheit: boolean
+  isFahrenheit: boolean,
+  cityName: string
 ) {
-  const data = await getWeatherData();
+  if(displayCondition==false && displayCurrent==false && displayHighLow==false
+    && displayNextRain==false && isFahrenheit==false
+  ){
+    return;
+  }
+  const data = await getWeatherData(cityName);
 
   let condition = '';
   let current = '';
@@ -24,7 +30,7 @@ export default async function NotifyUser(
     current = displayCurrent ? `Current temp: ${data.current}${temp}\n` : '';
     high = displayHighLow ? `High: ${data.high}${temp} ` : '';
     low = displayHighLow ? `Low: ${data.low}${temp}\n` : '';
-    timeOfRain = displayNextRain ? `Rain at ${data.timeOfRain}` : '';
+    timeOfRain = displayNextRain ? `Rain in ${data.timeOfRain} hours` : '';
   };
 
   formatData();
