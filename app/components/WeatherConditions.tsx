@@ -28,27 +28,27 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
 }) => {
   const getTemperatureIcon = (temp: number) => {
     if (temp > 70) {
-      return <WiThermometer className="tempHot" size={100} />;
+      return <WiThermometer className="tempHot"/>;
     } else if (temp > 40) {
-      return <WiThermometer className="tempMild" size={100} />;
+      return <WiThermometer className="tempMild"/>;
     } else {
-      return <WiThermometer className="tempCold" size={100} />;
+      return <WiThermometer className="tempCold"/>;
     }
   };
 
   const getPrecipitationIcon = (prec: String) => {
     if (prec === 'Clear Sky') {
-      return <WiDaySunny className="sunny" size={100} />;
+      return <WiDaySunny className="sunny"/>;
     } else if (prec === 'Rain') {
-      return <WiRain className="rain" size={100} />;
+      return <WiRain className="rain"/>;
     } else if (prec === 'Cloudy') {
-      return <WiCloudy className="cloudy" size={100} />;
+      return <WiCloudy className="cloudy"/>;
     } else if (prec === 'Fog') {
-      return <WiFog className="fog" size={100} />;
+      return <WiFog className="fog"/>;
     } else if (prec === 'Snow') {
-      return <WiSnow className="snow" size={100} />;
+      return <WiSnow className="snow"/>;
     } else if (prec === 'Thunderstorm') {
-      return <WiThunderstorm className="thunderstorm" size={100} />;
+      return <WiThunderstorm className="thunderstorm"/>;
     }
   };
 
@@ -66,12 +66,12 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
       </div>
       <div className="condition-card">
         <h2>Wind</h2>
-        <WiStrongWind className="wind" size={100} />
+        <WiStrongWind className="wind"/>
         <h3>{wind} MPH</h3>
       </div>
       <div className="condition-card">
         <h2>Humditiy</h2>
-        <WiHumidity className="humidity" size={100} />
+        <WiHumidity className="humidity"/>
         <h3>{humidity}%</h3>
       </div>
     </div>

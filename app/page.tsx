@@ -334,6 +334,9 @@ export default function Home() {
       if (hour > 12) {
         hour = hour - 12;
         m = 'PM';
+      }
+      else if (hour === 12) {
+        m = "PM"
       } else {
         m = 'AM';
         if (hour == 0) {

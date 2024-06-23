@@ -40,10 +40,30 @@ main {
   align-items: center;
   width: 100%;
   color: var(--d1);
+  margin: 0;
+  padding: 0;
 }
 
 nav {
   width: 100%;
+  background-color: var(--l2);
+
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-left {
+  font-weight: bold;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .dateDisplayContainer {
@@ -103,161 +123,6 @@ nav {
 
 .time {
   font-size: 13px;
-}
-
-.weeklyForecastContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  width: 60%;
-}
-
-.dayCard {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 75px; /* adjust as needed */
-  border-radius: 10px;
-  background-color: var(--l4);
-  margin: 5px;
-  padding: 20px;
-}
-
-.dayCard .day {
-  font-size: 35px; /* adjust as needed */
-  align-items: left;
-}
-
-.dayCard .dayData {
-  width: 60%;
-  align-items: right;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
-.dayCard .dayData .data {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  margin: 10px;
-  align-items: center;
-  font-size: 20px;
-}
-
-.dayCard .dayData .data .label {
-  font-size: 15px;
-  opacity: 75%;
-}
-
-.settingsContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 40%;
-  background-color: var(--l4);
-  margin: 40px;
-  border-radius: 10px;
-  padding: 50px;
-  font-size: 40px;
-}
-
-.settingsContainer hr {
-  border: none; /* Remove the default border */
-  height: 2px; /* Set the height (thickness) of the line */
-  width: 100%; /* Ensure the hr takes the full width */
-}
-
-.tempSettingContainer,
-.timeSettingContainer,
-.notificationSettingContainer,
-.colorSettingContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: left;
-  width: 100%;
-  font-size: 20px;
-  padding: 20px;
-}
-
-.settingTitle {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-form {
-  opacity: 85%;
-}
-
-form label {
-  margin-bottom: 5px;
-  padding-right: 15px;
-}
-
-form input[type='radio'] {
-  margin-bottom: 10px;
-}
-
-.option {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: 10px;
-  justify-content: flex-start;
-}
-
-.navbar {
-  padding: 20px 20px 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.navbar-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 10px;
-  background-color: var(--l2);
-}
-
-.navbar-left h1 {
-  font-size: 24px;
-  font-weight: bold;
-  margin: 0;
-}
-
-.navbar-center {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.search-input {
-  width: 300px;
-  padding: 8px 12px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
-  background-color: var(--l3);
-}
-
-.navbar-right {
-  display: flex;
-  align-items: center;
-}
-
-.navbar-icon {
-  font-size: 24px;
-  margin-left: 20px;
-}
-
-.icon-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
 }
 
 .WeatherConditionsContainer {
@@ -326,3 +191,227 @@ form input[type='radio'] {
 .wind {
   color: var(--d2);
 }
+
+
+.weeklyForecastContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 60%;
+}
+
+.dayCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 75px; /* adjust as needed */
+  border-radius: 10px;
+  background-color: var(--l4);
+  margin: 5px;
+  padding: 20px;
+}
+
+.dayCard .day {
+  font-size: 35px; /* adjust as needed */
+  align-items: left;
+}
+
+.dayCard .dayData {
+  width: 60%;
+  align-items: right;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.dayCard .dayData .data {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  margin: 10px;
+  align-items: center;
+  font-size: 20px;
+}
+
+.dayCard .dayData .data .label {
+  font-size: 15px;
+  opacity: 75%;
+}
+
+@media (max-width: 425px) {
+  nav {
+    padding: 10px 10px 5px;
+  }
+  .navbar-left  {
+    font-size: 15px;
+  }
+  .dateDisplayContainer {
+    margin-top: 5px;
+    padding: 4px;
+    font-size: 15px;
+  }
+  .cityDisplayContainer{
+    margin: 5px;
+  }
+  .city{
+    font-size: 40px;
+    letter-spacing: 5px;
+  }
+  .stateOrCountry {
+    font-size: 20px;
+  }
+  .hourlyForecastContainer{
+    width: 80%;
+  }
+  .card{
+    font-size: 10px;
+    padding-right: 7px;
+    padding-left: 7px;
+    margin: 3px;
+  }
+  .time {
+    font-size: 8px;
+  }
+  .sunny, .rain, .cloudy, .thunderstorm, .snow, .fog {
+    font-size: 25px;
+  }
+  .WeatherConditionsContainer {
+    padding: 10px;
+    width: 80%;
+  }
+  .condition-card {
+    margin-bottom: 10px;
+    border-radius: 15px;
+    padding: 10px;
+    flex: 0 0 48%;
+  }
+  .condition-card h2 {
+    font-size: 15px;
+  }
+  .condition-card h3 {
+    font-size: 15px;
+  }
+  .condition-card .cloudy, .condition-card .sunny, .condition-card .rain, .condition-card .fog, .condition-card .snow, .condition-card .thunderstorm, .condition-card .tempHot, .condition-card .tempMild, .condition-card .tempCold, .condition-card .wind, .condition-card .humidity {
+    font-size: 50px;
+
+  }
+}
+
+/* .navbar {
+  padding: 20px 20px 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 10px;
+  background-color: var(--l2);
+}
+
+.navbar-left h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 300px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background-color: var(--l3);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-icon {
+  font-size: 24px;
+  margin-left: 20px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+} */
+
+
+
+
+
+
+
+.settingsContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  background-color: var(--l4);
+  margin: 40px;
+  border-radius: 10px;
+  padding: 50px;
+  font-size: 40px;
+}
+
+.settingsContainer hr {
+  border: none; /* Remove the default border */
+  height: 2px; /* Set the height (thickness) of the line */
+  width: 100%; /* Ensure the hr takes the full width */
+}
+
+.tempSettingContainer,
+.timeSettingContainer,
+.notificationSettingContainer,
+.colorSettingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  width: 100%;
+  font-size: 20px;
+  padding: 20px;
+}
+
+.settingTitle {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+form {
+  opacity: 85%;
+}
+
+form label {
+  margin-bottom: 5px;
+  padding-right: 15px;
+}
+
+form input[type='radio'] {
+  margin-bottom: 10px;
+}
+
+.option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 10px;
+  justify-content: flex-start;
+}
+
+
+
