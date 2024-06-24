@@ -74,32 +74,7 @@ export default function Home() {
         setError(weatherJson.message);
         return;
       }
-
-      setWeatherData(weatherJson);
-      setCity(weatherJson.name); // Sets city name based on current location
-
-      setHumidity(weatherJson.main.humidity);
-
-      // URL for weekly report
-      const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York`;
-      const meteoResponse = await fetch(url2);
-      const meteoJson = await meteoResponse.json();
-
-      setMeteoData(meteoJson);
-
-      // URL for hourly report
-      const url3 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=3`;
-      const meteoResponse2 = await fetch(url3);
-      const meteoJson2 = await meteoResponse2.json();
-      setMeteoData2(meteoJson2);
-
-      // URL for current report
-      const url4 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}¤t_weather=true&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=1`;
-      const meteoResponse3 = await fetch(url4);
-      const meteoJson3 = await meteoResponse3.json();
-      setMeteoData3(meteoJson3);
-
-      
+      handleEnter(weatherJson.name); 
 
     } catch (error) {
       console.error('Error fetching weather data: ', error);
