@@ -375,7 +375,7 @@ export default function Home() {
             convertTemp={convertTemp}
             convertTime={convertTime}
             temperature={50}
-            precipatation="cloudy"
+            precipitation="cloudy"
             chanceOfRain={40}
             wind={40}
             humidity={40}

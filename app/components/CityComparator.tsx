@@ -21,7 +21,7 @@ interface CityComparatorProps {
   convertTemp: (temp: number) => number;
   convertTime: (time: String) => String;
   temperature: number;
-  precipatation: string;
+  precipitation: string;
   chanceOfRain: number;
   wind: number;
   humidity: number;
@@ -38,7 +38,7 @@ const CityComparator: React.FC<CityProps> = ({
   convertTemp,
   convertTime,
   temperature,
-  precipatation,
+  precipitation,
   chanceOfRain,
   wind,
   humidity,
@@ -56,7 +56,7 @@ const CityComparator: React.FC<CityProps> = ({
         convertTemp={convertTemp}
         convertTime={convertTime}
         temperature={50}
-        precipatation="cloudy"
+        precipitation="cloudy"
         chanceOfRain={40}
         wind={40}
         humidity={40}
@@ -72,7 +72,7 @@ const CityComparator: React.FC<CityProps> = ({
         convertTemp={convertTemp}
         convertTime={convertTime}
         temperature={50}
-        precipatation="cloudy"
+        precipitation="cloudy"
         chanceOfRain={40}
         wind={40}
         humidity={40}
@@ -92,7 +92,7 @@ interface CityProps {
   convertTemp: (temp: number) => number;
   convertTime: (time: String) => String;
   temperature: number;
-  precipatation: string;
+  precipitation: string;
   chanceOfRain: number;
   wind: number;
   humidity: number;
@@ -115,7 +115,7 @@ const City: React.FC<CityProps> = ({
   convertTemp,
   convertTime,
   temperature,
-  precipatation,
+  precipitation,
   chanceOfRain,
   wind,
   humidity,
@@ -155,7 +155,7 @@ const City: React.FC<CityProps> = ({
       ></HourlyForecast>
       <WeatherConditions
         temperature={temperature}
-        precipatation={precipatation}
+        precipitation={precipitation}
         chanceOfRain={chanceOfRain}
         wind={wind}
         humidity={humidity}
