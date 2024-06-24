@@ -196,6 +196,11 @@ nav {
   color: var(--d2);
 }
 
+.blurred {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
 .settingsContainer hr {
   border: none; /* Remove the default border */
   height: 2px; /* Set the height (thickness) of the line */

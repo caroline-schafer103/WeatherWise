@@ -306,7 +306,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
+    <main className={isSettingsOpen ? 'blurred' : ''}>
       <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} toggleSettings={toggleSettings} />
 
       <DateDisplay />
