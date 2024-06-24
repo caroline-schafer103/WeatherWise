@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
 import { ChangeEvent } from 'react';
 import NotifyUser from '../NotifyUser';
 
