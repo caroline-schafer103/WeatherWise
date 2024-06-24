@@ -39,7 +39,7 @@ const Navbar: React.FC<NavProps> = ({
             Hourly Forecast
           </button>
           <button onClick={() => scrollToSection(dailyConditionsSection)}>
-            Today's Weather
+            Today&apos;s Weather
           </button>
           <button onClick={() => scrollToSection(weeklySection)}>
             Weekly Forecast
