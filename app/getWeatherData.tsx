@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import getCurrentEasternTimeHour from '../backend/time';
 
 let hashMap: { [key: string]: string } = {
@@ -55,17 +55,28 @@ export async function getWeatherData(cityParam: string) {
     const url3 = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph`;
     const meteoResponse2 = await fetch(url3);
     const meteoJson2 = await meteoResponse2.json();
-    
+
     let timeOfRain;
     const weatherCodeArray = meteoJson2.hourly.weather_code;
-    let j=0;
-    for(let i=4+getCurrentEasternTimeHour();i<weatherCodeArray.length;i++,j++){
-      if(String(weatherCodeArray[i]) == "51" || String(weatherCodeArray[i]) == "53" ||
-      String(weatherCodeArray[i]) == "55" || String(weatherCodeArray[i]) == "61" || 
-      String(weatherCodeArray[i]) == "63" || String(weatherCodeArray[i]) == "65" || 
-      String(weatherCodeArray[i]) == "66" || String(weatherCodeArray[i]) == "67" ||
-      String(weatherCodeArray[i]) == "80" || String(weatherCodeArray[i]) == "81" ||
-      String(weatherCodeArray[i]) == "82"){
+    let j = 0;
+    for (
+      let i = 4 + getCurrentEasternTimeHour();
+      i < weatherCodeArray.length;
+      i++, j++
+    ) {
+      if (
+        String(weatherCodeArray[i]) == '51' ||
+        String(weatherCodeArray[i]) == '53' ||
+        String(weatherCodeArray[i]) == '55' ||
+        String(weatherCodeArray[i]) == '61' ||
+        String(weatherCodeArray[i]) == '63' ||
+        String(weatherCodeArray[i]) == '65' ||
+        String(weatherCodeArray[i]) == '66' ||
+        String(weatherCodeArray[i]) == '67' ||
+        String(weatherCodeArray[i]) == '80' ||
+        String(weatherCodeArray[i]) == '81' ||
+        String(weatherCodeArray[i]) == '82'
+      ) {
         timeOfRain = j;
         break;
       }
@@ -83,9 +94,8 @@ export async function getWeatherData(cityParam: string) {
       low,
       current,
       condition,
-      timeOfRain
+      timeOfRain,
     };
-
   } catch (error) {
     console.error('Error fetching weather data:', error);
     throw error;
