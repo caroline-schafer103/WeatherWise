@@ -153,6 +153,11 @@ nav {
   opacity: 75%;
 }
 
+.blurred {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
 .settings-overlay {
   position: fixed;
   top: 0;
@@ -194,11 +199,6 @@ nav {
 
 .close-button:hover {
   color: var(--d2);
-}
-
-.blurred {
-  filter: blur(5px);
-  pointer-events: none;
 }
 
 .settingsContainer hr {

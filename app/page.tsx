@@ -306,34 +306,36 @@ export default function Home() {
   }, []);
 
   return (
-    <main className={isSettingsOpen ? 'blurred' : ''}>
-      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} toggleSettings={toggleSettings} />
+    <>
+      <main className={isSettingsOpen ? 'blurred' : ''}>
+        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} toggleSettings={toggleSettings} />
 
-      <DateDisplay />
+        <DateDisplay />
 
-      <CityDisplay
-        city={weatherData?.name || ''}
-        stateOrCountry={weatherData?.sys?.country || ''}
-      />
+        <CityDisplay
+          city={weatherData?.name || ''}
+          stateOrCountry={weatherData?.sys?.country || ''}
+        />
 
-      <HourlyForecast
-        forecastData={hourlyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-        convertTime={convertTime}
-      />
-      <WeatherConditions
-        temperature={temperature}
-        precipitation={precipitation}
-        chanceOfRain={chanceOfRain}
-        wind={wind}
-        humidity={humidity}
-      />
-      <WeeklyForecast
-        weeklyForecastData={weeklyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-      />
+        <HourlyForecast
+          forecastData={hourlyforecastData}
+          isFahrenheit={isFahrenheit}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+        />
+        <WeatherConditions
+          temperature={temperature}
+          precipitation={precipitation}
+          chanceOfRain={chanceOfRain}
+          wind={wind}
+          humidity={humidity}
+        />
+        <WeeklyForecast
+          weeklyForecastData={weeklyforecastData}
+          isFahrenheit={isFahrenheit}
+          convertTemp={convertTemp}
+        />
+      </main>
 
       {isSettingsOpen && (
         <div className="settings-overlay">
@@ -348,6 +350,7 @@ export default function Home() {
           />
         </div>
       )}
-    </main>
+      
+    </>
   );
 }
