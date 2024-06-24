@@ -308,7 +308,12 @@ export default function Home() {
   return (
     <>
       <main className={isSettingsOpen ? 'blurred' : ''}>
-        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} toggleSettings={toggleSettings} />
+        <Navbar
+          search={search}
+          setSearch={setSearch}
+          handleEnter={handleEnter}
+          toggleSettings={toggleSettings}
+        />
 
         <DateDisplay />
 
@@ -350,7 +355,6 @@ export default function Home() {
           />
         </div>
       )}
-      
     </>
   );
 }

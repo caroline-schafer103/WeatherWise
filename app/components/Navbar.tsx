@@ -10,7 +10,12 @@ type NavbarProps = {
   toggleSettings: () => void;
 };
 
-const Navbar = ({ setSearch, search, handleEnter, toggleSettings }: NavbarProps) => {
+const Navbar = ({
+  setSearch,
+  search,
+  handleEnter,
+  toggleSettings,
+}: NavbarProps) => {
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       setSearch(event.currentTarget.value);
