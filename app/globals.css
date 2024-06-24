@@ -57,27 +57,81 @@ main {
   padding: 0;
 }
 
+
+section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 nav {
   width: 100%;
-  background-color: var(--navColor);
+}
 
+
+.navbar-left {
+  font-weight: bold;
+}
+
+.navbar {
+  padding: 20px 20px 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 20px;
+  background-color: var(--navColor);
 }
 
-.navbar-left {
+.navbar-left h1 {
+  font-size: 24px;
   font-weight: bold;
+  margin-left: 20px;
 }
 
 .navbar-center {
-  flex: 1;
   display: flex;
-  justify-content: center;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 60%;
+
 }
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-icon {
+  font-size: 24px;
+  margin-left: 20px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+} 
+
+.searchContainer {
+  margin-top: 20px;
+}
+
+.search-input {
+  width: 300px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background-color: var(--searchBackground);
+}
+
+
 
 .dateDisplayContainer {
   display: flex;
@@ -498,58 +552,6 @@ form input[type='radio'] {
   }
   
 }
-
-
-
-/* .navbar {
-  padding: 20px 20px 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.navbar-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 10px;
-  background-color: var(--l2);
-}
-
-.navbar-left h1 {
-  font-size: 24px;
-  font-weight: bold;
-  margin: 0;
-}
-
-.navbar-center {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.search-input {
-  width: 300px;
-  padding: 8px 12px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
-  background-color: var(--l3);
-}
-
-.navbar-right {
-  display: flex;
-  align-items: center;
-}
-
-.navbar-icon {
-  font-size: 24px;
-  margin-left: 20px;
-}
-
-.icon-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-} */
 
 
 

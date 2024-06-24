@@ -11,16 +11,15 @@ import useLocalStorage from './useLocalStorage';
 import AskNotificationPermission from './AskNotificationPermission';
 import Providers from '../context/ThemeContext';
 import City from './components/CityComparator';
+import Search from './components/Search';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, RefObject } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
 import DailyWeather from '../backend/sevenDay';
 import CityComparator from './components/CityComparator';
 
 export default function Home() {
   const [search, setSearch] = useState('');
-  const [searchCity1, setSearchCity1] = useState('');
-  const [searchCity2, setSearchCity2] = useState('');
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -364,11 +363,25 @@ export default function Home() {
     }
   }, []);
 
+  const hourlySection = useRef(null);
+  const dailyConditionsSection = useRef(null);
+  const weeklySection = useRef(null);
+  const comparatorSection = useRef(null);
+
+
   return (
     <Providers>
       <main>
-        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
-
+        <Navbar
+          hourlySection={hourlySection}
+          dailyConditionsSection={dailyConditionsSection}
+          weeklySection={weeklySection}
+          comparatorSection={comparatorSection}/>
+        <Search 
+          search = {search} 
+          setSearch = {setSearch} 
+          handleEnter = {handleEnter}
+        />
         <DateDisplay />
 
         <CityDisplay
@@ -376,24 +389,33 @@ export default function Home() {
           stateOrCountry={weatherData?.sys?.country || ''}
         />
 
-        <HourlyForecast
-          forecastData={hourlyforecastData}
-          isFahrenheit={isFahrenheit}
-          convertTemp={convertTemp}
-          convertTime={convertTime}
-        />
-        <WeatherConditions
-          temperature={temperature}
-          precipatation={precipatation}
-          chanceOfRain={chanceOfRain}
-          wind={wind}
-          humidity={humidity}
-        />
-        <WeeklyForecast
-          weeklyForecastData={weeklyforecastData}
-          isFahrenheit={isFahrenheit}
-          convertTemp={convertTemp}
-        />
+        <section ref = {hourlySection}>
+          <HourlyForecast
+            forecastData={hourlyforecastData}
+            isFahrenheit={isFahrenheit}
+            convertTemp={convertTemp}
+            convertTime={convertTime}
+          />
+        </section>
+
+        <section ref = {dailyConditionsSection}>
+          <WeatherConditions
+            temperature={temperature}
+            precipatation={precipatation}
+            chanceOfRain={chanceOfRain}
+            wind={wind}
+            humidity={humidity}
+          />
+        </section>
+
+        <section ref = {weeklySection}>
+          <WeeklyForecast
+            weeklyForecastData={weeklyforecastData}
+            isFahrenheit={isFahrenheit}
+            convertTemp={convertTemp}
+          />
+        </section>
+
         <Settings
           isFahrenheit={isFahrenheit}
           handleTempChange={handleTempChange}
@@ -402,22 +424,25 @@ export default function Home() {
           askNotificationPermission={AskNotificationPermission}
           notificationPermission={notificationPermission}
         />
-        <CityComparator
-          city = "Boston"
-          stateOrCountry = "MA"
-          hourlyData={hourlyforecastData}
-          isFahrenheit = {true}
-          convertTemp={convertTemp}
-          convertTime={convertTime}
-          temperature={50}
-          precipatation='cloudy'
-          chanceOfRain={40}
-          wind={40}
-          humidity={40}
-          setSearch={setSearch}
-          search={search}
-          handleEnter={handleEnter}
-        />
+        
+        <section ref = {comparatorSection}>
+          <CityComparator
+            city = "Boston"
+            stateOrCountry = "MA"
+            hourlyData={hourlyforecastData}
+            isFahrenheit = {true}
+            convertTemp={convertTemp}
+            convertTime={convertTime}
+            temperature={50}
+            precipatation='cloudy'
+            chanceOfRain={40}
+            wind={40}
+            humidity={40}
+            setSearch={setSearch}
+            search={search}
+            handleEnter={handleEnter}
+          />
+        </section>
 
       </main>
     </Providers>
