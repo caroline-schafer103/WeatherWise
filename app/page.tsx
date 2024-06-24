@@ -287,9 +287,8 @@ export default function Home() {
       if (hour > 12) {
         hour = hour - 12;
         m = 'PM';
-      }
-      else if (hour === 12) {
-        m = "PM"
+      } else if (hour === 12) {
+        m = 'PM';
       } else {
         m = 'AM';
         if (hour == 0) {
@@ -317,7 +316,6 @@ export default function Home() {
   const weeklySection = useRef(null);
   const comparatorSection = useRef(null);
 
-
   return (
     <Providers>
       <main className={isSettingsOpen ? 'blurred' : ''}>
@@ -326,13 +324,14 @@ export default function Home() {
           dailyConditionsSection={dailyConditionsSection}
           weeklySection={weeklySection}
           comparatorSection={comparatorSection}
-          toggleSettings={toggleSettings}/>
-        <Search 
-          search = {search} 
-          setSearch = {setSearch} 
-          handleEnter = {handleEnter}
+          toggleSettings={toggleSettings}
         />
-        
+        <Search
+          search={search}
+          setSearch={setSearch}
+          handleEnter={handleEnter}
+        />
+
         <DateDisplay />
 
         <CityDisplay
@@ -340,7 +339,7 @@ export default function Home() {
           stateOrCountry={weatherData?.sys?.country || ''}
         />
 
-        <section ref = {hourlySection}>
+        <section ref={hourlySection}>
           <HourlyForecast
             forecastData={hourlyforecastData}
             isFahrenheit={isFahrenheit}
@@ -349,7 +348,7 @@ export default function Home() {
           />
         </section>
 
-        <section ref = {dailyConditionsSection}>
+        <section ref={dailyConditionsSection}>
           <WeatherConditions
             temperature={temperature}
             precipitation={precipitation}
@@ -359,24 +358,24 @@ export default function Home() {
           />
         </section>
 
-        <section ref = {weeklySection}>
+        <section ref={weeklySection}>
           <WeeklyForecast
             weeklyForecastData={weeklyforecastData}
             isFahrenheit={isFahrenheit}
             convertTemp={convertTemp}
           />
         </section>
-        
-        <section ref = {comparatorSection}>
+
+        <section ref={comparatorSection}>
           <CityComparator
-            city = "Boston"
-            stateOrCountry = "MA"
+            city="Boston"
+            stateOrCountry="MA"
             hourlyData={hourlyforecastData}
-            isFahrenheit = {true}
+            isFahrenheit={true}
             convertTemp={convertTemp}
             convertTime={convertTime}
             temperature={50}
-            precipatation='cloudy'
+            precipatation="cloudy"
             chanceOfRain={40}
             wind={40}
             humidity={40}
@@ -385,9 +384,8 @@ export default function Home() {
             handleEnter={handleEnter}
           />
         </section>
-
       </main>
-        
+
       {isSettingsOpen && (
         <div className="settings-overlay">
           <Settings
@@ -401,7 +399,6 @@ export default function Home() {
           />
         </div>
       )}
-        
     </Providers>
   );
 }

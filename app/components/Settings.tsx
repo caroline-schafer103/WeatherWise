@@ -235,7 +235,7 @@ const ColorSetting = () => {
   return (
     <div className="colorSettingContainer">
       <h2 className="settingTitle">Theme</h2>
-      <ThemeSwitcher/>
+      <ThemeSwitcher />
     </div>
   );
 };

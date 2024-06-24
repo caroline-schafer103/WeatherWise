@@ -21,16 +21,16 @@ const Search = ({ setSearch, search, handleEnter }: SearchProps) => {
   };
 
   return (
-        <div className="searchContainer">
-          <input
-            type="text"
-            placeholder="Search"
-            className="search-input"
-            value={search}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-          />
-        </div>
+    <div className="searchContainer">
+      <input
+        type="text"
+        placeholder="Search"
+        className="search-input"
+        value={search}
+        onChange={handleInputChange}
+        onKeyDown={handleKeyDown}
+      />
+    </div>
   );
 };
 
