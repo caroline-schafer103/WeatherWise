@@ -13,7 +13,7 @@ import {
 
 interface WeatherConditionsProp {
   temperature: number;
-  precipatation: string;
+  precipitation: string;
   chanceOfRain: number;
   wind: number;
   humidity: number;
@@ -21,7 +21,7 @@ interface WeatherConditionsProp {
 
 const WeatherConditions: React.FC<WeatherConditionsProp> = ({
   temperature,
-  precipatation,
+  precipitation,
   chanceOfRain,
   wind,
   humidity,
@@ -61,7 +61,7 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
       </div>
       <div className="condition-card">
         <h2>Precipitation</h2>
-        {getPrecipitationIcon(precipatation)}
+        {getPrecipitationIcon(precipitation)}
         <h3>{chanceOfRain}%</h3>
       </div>
       <div className="condition-card">

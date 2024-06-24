@@ -59,7 +59,7 @@ export default function Home() {
   const [meteoData3, setMeteoData3] = useState<any>(null);
   const [humidity, setHumidity] = useState(0);
   let temperature: number = 0;
-  let precipatation: string = '';
+  let precipitation: string = '';
   let chanceOfRain: number = 0;
   let wind: number = 0;
 
@@ -219,7 +219,7 @@ export default function Home() {
   //get Info for current
   if (meteoData3 && meteoData3.current_weather) {
     temperature = Math.round(meteoData3.current_weather.temperature);
-    precipatation =
+    precipitation =
       WEATHER_CODES[String(meteoData3.current_weather.weathercode)];
     chanceOfRain =
       meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
@@ -298,7 +298,7 @@ export default function Home() {
       />
       <WeatherConditions
         temperature={temperature}
-        precipatation={precipatation}
+        precipitation={precipitation}
         chanceOfRain={chanceOfRain}
         wind={wind}
         humidity={humidity}
