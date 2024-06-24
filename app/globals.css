@@ -153,6 +153,19 @@ nav {
   opacity: 75%;
 }
 
+.settings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
 .settingsContainer {
   display: flex;
   flex-direction: column;
@@ -164,6 +177,7 @@ nav {
   border-radius: 10px;
   padding: 50px;
   font-size: 40px;
+  z-index: 1001;
 }
 
 .settingsContainer hr {
