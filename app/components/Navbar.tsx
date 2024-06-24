@@ -7,8 +7,10 @@ type NavbarProps = {
   setSearch: React.Dispatch<React.SetStateAction<string>>;
   search: string;
   handleEnter: (value: string) => void;
+  toggleSettings: () => void;
 };
-const Navbar = ({ setSearch, search, handleEnter }: NavbarProps) => {
+
+const Navbar = ({ setSearch, search, handleEnter, toggleSettings }: NavbarProps) => {
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       setSearch(event.currentTarget.value);
@@ -43,7 +45,7 @@ const Navbar = ({ setSearch, search, handleEnter }: NavbarProps) => {
           <button className="icon-button">
             <FaMapMarkerAlt className="navbar-icon" />
           </button>
-          <button className="icon-button">
+          <button className="icon-button" onClick={toggleSettings}>
             <FaCog className="navbar-icon" />
           </button>
         </div>
