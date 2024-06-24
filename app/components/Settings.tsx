@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { ChangeEvent } from 'react';
+import React, { useEffect, useState, ChangeEvent } from 'react';
 import NotifyUser from '../NotifyUser';
 
 interface SettingsProps {
