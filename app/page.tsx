@@ -239,7 +239,8 @@ export default function Home() {
   //get Info for current
   if (meteoData3 && meteoData3.current_weather) {
     temperature = Math.round(meteoData3.current_weather.temperature);
-    precipatation = WEATHER_CODES[String(meteoData3.current_weather.weathercode)];
+    precipatation =
+      WEATHER_CODES[String(meteoData3.current_weather.weathercode)];
     chanceOfRain =
       meteoData2.hourly.precipitation_probability[getCurrentEasternTimeHour()];
     wind = meteoData3.current_weather.windspeed;
