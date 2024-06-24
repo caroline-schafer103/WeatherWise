@@ -8,10 +8,10 @@ type NavProps = {
   dailyConditionsSection: RefObject<HTMLElement>;
   weeklySection: RefObject<HTMLElement>;
   comparatorSection: RefObject<HTMLElement>;
+  toggleSettings: () => void;
 };
 
-
-const Navbar: React.FC<NavProps> = ({ hourlySection, dailyConditionsSection, weeklySection, comparatorSection  }) => {
+const Navbar: React.FC<NavProps> = ({ hourlySection, dailyConditionsSection, weeklySection, comparatorSection, toggleSettings }) => {
 
   
   const scrollToSection = (ref: RefObject<HTMLElement>) => {
@@ -31,7 +31,7 @@ const Navbar: React.FC<NavProps> = ({ hourlySection, dailyConditionsSection, wee
           <button onClick={() => scrollToSection(comparatorSection)}>Compare Cities</button>
         </div>
         <div className="navbar-right">
-          <button className="icon-button">
+          <button className="icon-button" onClick={toggleSettings}>
             <FaCog className="navbar-icon" />
           </button>
         </div>

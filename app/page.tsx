@@ -66,6 +66,12 @@ export default function Home() {
   let chanceOfRain: number = 0;
   let wind: number = 0;
 
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const toggleSettings = () => {
+    setIsSettingsOpen((prev) => !prev);
+  };
+
   // Geolocation API to get user's current location
   useEffect(() => {
     if (navigator.geolocation) {
@@ -314,17 +320,19 @@ export default function Home() {
 
   return (
     <Providers>
-      <main>
+      <main className={isSettingsOpen ? 'blurred' : ''}>
         <Navbar
           hourlySection={hourlySection}
           dailyConditionsSection={dailyConditionsSection}
           weeklySection={weeklySection}
-          comparatorSection={comparatorSection}/>
+          comparatorSection={comparatorSection}
+          toggleSettings={toggleSettings}/>
         <Search 
           search = {search} 
           setSearch = {setSearch} 
           handleEnter = {handleEnter}
         />
+        
         <DateDisplay />
 
         <CityDisplay
@@ -358,15 +366,6 @@ export default function Home() {
             convertTemp={convertTemp}
           />
         </section>
-
-        <Settings
-          isFahrenheit={isFahrenheit}
-          handleTempChange={handleTempChange}
-          isMilitary={isMilitary}
-          handleTimeChange={handleTimeChange}
-          askNotificationPermission={AskNotificationPermission}
-          notificationPermission={notificationPermission}
-        />
         
         <section ref = {comparatorSection}>
           <CityComparator
@@ -388,6 +387,21 @@ export default function Home() {
         </section>
 
       </main>
+        
+      {isSettingsOpen && (
+        <div className="settings-overlay">
+          <Settings
+            isFahrenheit={isFahrenheit}
+            handleTempChange={handleTempChange}
+            isMilitary={isMilitary}
+            handleTimeChange={handleTimeChange}
+            askNotificationPermission={AskNotificationPermission}
+            notificationPermission={notificationPermission}
+            closeSettings={toggleSettings}
+          />
+        </div>
+      )}
+        
     </Providers>
   );
 }

@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
-import { ChangeEvent } from 'react';
+import React, { useEffect, useState, ChangeEvent } from 'react';
+import { FaTimes } from 'react-icons/fa';
 import NotifyUser from '../NotifyUser';
 import ThemeSwitcher from './ThemeSwitcher';
 
@@ -13,6 +12,7 @@ interface SettingsProps {
   isMilitary: boolean;
   notificationPermission: string;
   askNotificationPermission: () => void;
+  closeSettings: () => void;
 }
 
 interface TempProps {
@@ -38,9 +38,13 @@ const Settings: React.FC<SettingsProps> = ({
   handleTimeChange,
   notificationPermission,
   askNotificationPermission,
+  closeSettings,
 }) => {
   return (
     <div className="settingsContainer">
+      <button className="close-button" onClick={closeSettings}>
+        <FaTimes />
+      </button>
       <h1>Settings</h1>
       <hr />
       <NotificationSetting
