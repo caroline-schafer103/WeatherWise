@@ -70,7 +70,7 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
         <h3>{wind} MPH</h3>
       </div>
       <div className="condition-card">
-        <h2>Humditiy</h2>
+        <h2>Humidity</h2>
         <WiHumidity className="humidity" />
         <h3>{humidity}%</h3>
       </div>
