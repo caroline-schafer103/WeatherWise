@@ -63,17 +63,17 @@ const LowCard: React.FC<TempCardProps> = ({
 const WeatherCard = ({ weather }: { weather: String }) => {
   const getIcon = (weather: String) => {
     if (weather === 'Clear Sky') {
-      return <WiDaySunny className="sunny"/>;
+      return <WiDaySunny className="sunny" />;
     } else if (weather === 'Rain') {
-      return <WiRain className="rain"/>;
+      return <WiRain className="rain" />;
     } else if (weather === 'Cloudy') {
-      return <WiCloudy className="cloudy"/>;
+      return <WiCloudy className="cloudy" />;
     } else if (weather === 'Fog') {
-      return <WiFog className="fog"/>;
+      return <WiFog className="fog" />;
     } else if (weather === 'Snow') {
-      return <WiSnow className="snow"/>;
+      return <WiSnow className="snow" />;
     } else if (weather === 'Thunderstorm') {
-      return <WiThunderstorm className="thunderstorm"/>;
+      return <WiThunderstorm className="thunderstorm" />;
     }
   };
 

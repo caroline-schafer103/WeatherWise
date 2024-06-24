@@ -10,7 +10,8 @@ import WeatherConditions from './components/WeatherConditions';
 import useLocalStorage from './useLocalStorage';
 import AskNotificationPermission from './AskNotificationPermission';
 import MapComponent from "./components/MapComponent";
-import React, { useState, useEffect } from 'react';
+import Search from './components/Search';
+import React, { useState, useEffect, useRef, RefObject } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
 import NotifyUser from './NotifyUser';
 import Providers from '../context/ThemeContext';
@@ -51,8 +52,6 @@ const WEATHER_CODES: { [key: string]: string } = {
 
 export default function Home() {
   const [search, setSearch] = useState('');
-  const [searchCity1, setSearchCity1] = useState('');
-  const [searchCity2, setSearchCity2] = useState('');
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -69,6 +68,12 @@ export default function Home() {
   let precipitation: string = '';
   let chanceOfRain: number = 0;
   let wind: number = 0;
+
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const toggleSettings = () => {
+    setIsSettingsOpen((prev) => !prev);
+  };
 
   // Geolocation API to get user's current location
   useEffect(() => {
@@ -264,9 +269,8 @@ export default function Home() {
       if (hour > 12) {
         hour = hour - 12;
         m = 'PM';
-      }
-      else if (hour === 12) {
-        m = "PM"
+      } else if (hour === 12) {
+        m = 'PM';
       } else {
         m = 'AM';
         if (hour == 0) {
@@ -289,10 +293,26 @@ export default function Home() {
     }
   }, []);
 
+  const hourlySection = useRef(null);
+  const dailyConditionsSection = useRef(null);
+  const weeklySection = useRef(null);
+  const comparatorSection = useRef(null);
+
   return (
     <Providers>
-      <main>
-        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+      <main className={isSettingsOpen ? 'blurred' : ''}>
+        <Navbar
+          hourlySection={hourlySection}
+          dailyConditionsSection={dailyConditionsSection}
+          weeklySection={weeklySection}
+          comparatorSection={comparatorSection}
+          toggleSettings={toggleSettings}
+        />
+        <Search
+          search={search}
+          setSearch={setSearch}
+          handleEnter={handleEnter}
+        />
 
         <DateDisplay />
 
@@ -300,51 +320,69 @@ export default function Home() {
           city={weatherData?.name || ''}
           stateOrCountry={weatherData?.sys?.country || ''}
         />
-      <HourlyForecast
-        forecastData={hourlyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-        convertTime={convertTime}
-      />
-      <WeatherConditions
-        temperature={temperature}
-        precipitation={precipitation}
-        chanceOfRain={chanceOfRain}
-        wind={wind}
-        humidity={humidity}
-      />
-      <WeeklyForecast
-        weeklyForecastData={weeklyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-      />
-      <Settings
-        isFahrenheit={isFahrenheit}
-        handleTempChange={handleTempChange}
-        isMilitary={isMilitary}
-        handleTimeChange={handleTimeChange}
-        askNotificationPermission={AskNotificationPermission}
 
-        notificationPermission= {notificationPermission}
-        />
-         <CityComparator
-          city = "Boston"
-          stateOrCountry = "MA"
-          hourlyData={hourlyforecastData}
-          isFahrenheit = {true}
-          convertTemp={convertTemp}
-          convertTime={convertTime}
-          temperature={50}
-          precipatation='cloudy'
-          chanceOfRain={40}
-          wind={40}
-          humidity={40}
-          setSearch={setSearch}
-          search={search}
-          handleEnter={handleEnter}
-        />
-      <MapComponent />
-    </main> 
+
+        <section ref={hourlySection}>
+          <HourlyForecast
+            forecastData={hourlyforecastData}
+            isFahrenheit={isFahrenheit}
+            convertTemp={convertTemp}
+            convertTime={convertTime}
+          />
+        </section>
+
+        <section ref={dailyConditionsSection}>
+          <WeatherConditions
+            temperature={temperature}
+            precipitation={precipitation}
+            chanceOfRain={chanceOfRain}
+            wind={wind}
+            humidity={humidity}
+          />
+        </section>
+
+        <section ref={weeklySection}>
+          <WeeklyForecast
+            weeklyForecastData={weeklyforecastData}
+            isFahrenheit={isFahrenheit}
+            convertTemp={convertTemp}
+          />
+        </section>
+
+        <section ref={comparatorSection}>
+          <CityComparator
+            city="Boston"
+            stateOrCountry="MA"
+            hourlyData={hourlyforecastData}
+            isFahrenheit={true}
+            convertTemp={convertTemp}
+            convertTime={convertTime}
+            temperature={50}
+            precipitation="cloudy"
+            chanceOfRain={40}
+            wind={40}
+            humidity={40}
+            setSearch={setSearch}
+            search={search}
+            handleEnter={handleEnter}
+          />
+        </section>
+        <MapComponent />
+      </main>
+
+      {isSettingsOpen && (
+        <div className="settings-overlay">
+          <Settings
+            isFahrenheit={isFahrenheit}
+            handleTempChange={handleTempChange}
+            isMilitary={isMilitary}
+            handleTimeChange={handleTimeChange}
+            askNotificationPermission={AskNotificationPermission}
+            notificationPermission={notificationPermission}
+            closeSettings={toggleSettings}
+          />
+        </div>
+      )}
     </Providers>
   );
 }

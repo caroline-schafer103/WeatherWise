@@ -1,23 +1,31 @@
 'use client';
 import Link from 'next/link';
-import React, { useState, ChangeEvent, KeyboardEvent } from 'react';
+import React, {
+  useState,
+  ChangeEvent,
+  KeyboardEvent,
+  useRef,
+  RefObject,
+} from 'react';
 import { FaCalendarAlt, FaMapMarkerAlt, FaCog } from 'react-icons/fa';
 
-type NavbarProps = {
-  setSearch: React.Dispatch<React.SetStateAction<string>>;
-  search: string;
-  handleEnter: (value: string) => void;
+type NavProps = {
+  hourlySection: RefObject<HTMLElement>;
+  dailyConditionsSection: RefObject<HTMLElement>;
+  weeklySection: RefObject<HTMLElement>;
+  comparatorSection: RefObject<HTMLElement>;
+  toggleSettings: () => void;
 };
-const Navbar = ({ setSearch, search, handleEnter }: NavbarProps) => {
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      setSearch(event.currentTarget.value);
-      handleEnter(event.currentTarget.value);
-    }
-  };
 
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setSearch(event.target.value);
+const Navbar: React.FC<NavProps> = ({
+  hourlySection,
+  dailyConditionsSection,
+  weeklySection,
+  comparatorSection,
+  toggleSettings,
+}) => {
+  const scrollToSection = (ref: RefObject<HTMLElement>) => {
+    ref.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -27,23 +35,21 @@ const Navbar = ({ setSearch, search, handleEnter }: NavbarProps) => {
           <h1>Weather Wise</h1>
         </div>
         <div className="navbar-center">
-          <input
-            type="text"
-            placeholder="Search"
-            className="search-input"
-            value={search}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-          />
+          <button onClick={() => scrollToSection(hourlySection)}>
+            Hourly Forecast
+          </button>
+          <button onClick={() => scrollToSection(dailyConditionsSection)}>
+            Today&apos;s Weather
+          </button>
+          <button onClick={() => scrollToSection(weeklySection)}>
+            Weekly Forecast
+          </button>
+          <button onClick={() => scrollToSection(comparatorSection)}>
+            Compare Cities
+          </button>
         </div>
         <div className="navbar-right">
-          <Link href="/forecast" passHref>
-            <FaCalendarAlt className="navbar-icon" />
-          </Link>
-          <button className="icon-button">
-            <FaMapMarkerAlt className="navbar-icon" />
-          </button>
-          <button className="icon-button">
+          <button className="icon-button" onClick={toggleSettings}>
             <FaCog className="navbar-icon" />
           </button>
         </div>
