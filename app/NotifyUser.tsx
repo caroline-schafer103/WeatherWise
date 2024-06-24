@@ -10,9 +10,13 @@ export default async function NotifyUser(
   isFahrenheit: boolean,
   cityName: string
 ) {
-  if(displayCondition==false && displayCurrent==false && displayHighLow==false
-    && displayNextRain==false && isFahrenheit==false
-  ){
+  if (
+    displayCondition == false &&
+    displayCurrent == false &&
+    displayHighLow == false &&
+    displayNextRain == false &&
+    isFahrenheit == false
+  ) {
     return;
   }
   const data = await getWeatherData(cityName);

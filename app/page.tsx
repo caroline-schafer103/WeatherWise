@@ -9,7 +9,7 @@ import DateDisplay from './components/DateDisplay';
 import WeatherConditions from './components/WeatherConditions';
 import useLocalStorage from './useLocalStorage';
 import AskNotificationPermission from './AskNotificationPermission';
-import MapComponent from "./components/MapComponent";
+import MapComponent from './components/MapComponent';
 import Search from './components/Search';
 import React, { useState, useEffect, useRef, RefObject } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
@@ -46,9 +46,6 @@ const WEATHER_CODES: { [key: string]: string } = {
   '96': 'Thunderstorm',
   '99': 'Thunderstorm',
 };
-
-
-
 
 export default function Home() {
   const [search, setSearch] = useState('');
@@ -117,8 +114,7 @@ export default function Home() {
         setError(weatherJson.message);
         return;
       }
-      handleEnter(weatherJson.name); 
-
+      handleEnter(weatherJson.name);
     } catch (error) {
       console.error('Error fetching weather data: ', error);
       setError('Error fetching weather data.');
@@ -180,7 +176,7 @@ export default function Home() {
     setSearch(value);
     setCity(value);
     handleSearch(value);
-    NotifyUser(false,false,false,false,false,value);
+    NotifyUser(false, false, false, false, false, value);
   };
 
   //useEffect for weekly
@@ -320,7 +316,6 @@ export default function Home() {
           city={weatherData?.name || ''}
           stateOrCountry={weatherData?.sys?.country || ''}
         />
-
 
         <section ref={hourlySection}>
           <HourlyForecast
