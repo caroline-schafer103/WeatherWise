@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, ChangeEvent } from 'react';
+import { FaTimes } from 'react-icons/fa';
 import NotifyUser from '../NotifyUser';
 
 interface SettingsProps {
@@ -40,8 +41,10 @@ const Settings: React.FC<SettingsProps> = ({
 }) => {
   return (
     <div className="settingsContainer">
+      <button className="close-button" onClick={closeSettings}>
+        <FaTimes />
+      </button>
       <h1>Settings</h1>
-      <button onClick={closeSettings}>Close</button>
       <hr />
       <NotificationSetting
         notificationPermission={notificationPermission}
