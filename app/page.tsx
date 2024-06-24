@@ -9,13 +9,18 @@ import DateDisplay from './components/DateDisplay';
 import WeatherConditions from './components/WeatherConditions';
 import useLocalStorage from './useLocalStorage';
 import AskNotificationPermission from './AskNotificationPermission';
+import Providers from '../context/ThemeContext';
+import City from './components/CityComparator';
 
 import React, { useState, useEffect } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
 import DailyWeather from '../backend/sevenDay';
+import CityComparator from './components/CityComparator';
 
 export default function Home() {
   const [search, setSearch] = useState('');
+  const [searchCity1, setSearchCity1] = useState('');
+  const [searchCity2, setSearchCity2] = useState('');
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -360,42 +365,61 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
-      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+    <Providers>
+      <main>
+        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
 
-      <DateDisplay />
+        <DateDisplay />
 
-      <CityDisplay
-        city={weatherData?.name || ''}
-        stateOrCountry={weatherData?.sys?.country || ''}
-      />
+        <CityDisplay
+          city={weatherData?.name || ''}
+          stateOrCountry={weatherData?.sys?.country || ''}
+        />
 
-      <HourlyForecast
-        forecastData={hourlyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-        convertTime={convertTime}
-      />
-      <WeatherConditions
-        temperature={temperature}
-        precipatation={precipatation}
-        chanceOfRain={chanceOfRain}
-        wind={wind}
-        humidity={humidity}
-      />
-      <WeeklyForecast
-        weeklyForecastData={weeklyforecastData}
-        isFahrenheit={isFahrenheit}
-        convertTemp={convertTemp}
-      />
-      <Settings
-        isFahrenheit={isFahrenheit}
-        handleTempChange={handleTempChange}
-        isMilitary={isMilitary}
-        handleTimeChange={handleTimeChange}
-        askNotificationPermission={AskNotificationPermission}
-        notificationPermission={notificationPermission}
-      />
-    </main>
+        <HourlyForecast
+          forecastData={hourlyforecastData}
+          isFahrenheit={isFahrenheit}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+        />
+        <WeatherConditions
+          temperature={temperature}
+          precipatation={precipatation}
+          chanceOfRain={chanceOfRain}
+          wind={wind}
+          humidity={humidity}
+        />
+        <WeeklyForecast
+          weeklyForecastData={weeklyforecastData}
+          isFahrenheit={isFahrenheit}
+          convertTemp={convertTemp}
+        />
+        <Settings
+          isFahrenheit={isFahrenheit}
+          handleTempChange={handleTempChange}
+          isMilitary={isMilitary}
+          handleTimeChange={handleTimeChange}
+          askNotificationPermission={AskNotificationPermission}
+          notificationPermission={notificationPermission}
+        />
+        <CityComparator
+          city = "Boston"
+          stateOrCountry = "MA"
+          hourlyData={hourlyforecastData}
+          isFahrenheit = {true}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+          temperature={50}
+          precipatation='cloudy'
+          chanceOfRain={40}
+          wind={40}
+          humidity={40}
+          setSearch={setSearch}
+          search={search}
+          handleEnter={handleEnter}
+        />
+
+      </main>
+    </Providers>
   );
 }
