@@ -11,6 +11,7 @@ interface SettingsProps {
   isMilitary: boolean;
   notificationPermission: string;
   askNotificationPermission: () => void;
+  closeSettings: () => void;
 }
 
 interface TempProps {
@@ -36,10 +37,12 @@ const Settings: React.FC<SettingsProps> = ({
   handleTimeChange,
   notificationPermission,
   askNotificationPermission,
+  closeSettings,
 }) => {
   return (
     <div className="settingsContainer">
       <h1>Settings</h1>
+      <button onClick={closeSettings}>Close</button>
       <hr />
       <NotificationSetting
         notificationPermission={notificationPermission}
