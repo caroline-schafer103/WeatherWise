@@ -62,6 +62,12 @@ export default function Home() {
   let chanceOfRain: number = 0;
   let wind: number = 0;
 
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const toggleSettings = () => {
+    setIsSettingsOpen((prev) => !prev);
+  };
+
   // Geolocation API to get user's current location
   useEffect(() => {
     if (navigator.geolocation) {
@@ -301,7 +307,7 @@ export default function Home() {
 
   return (
     <main>
-      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} toggleSettings={toggleSettings} />
 
       <DateDisplay />
 
@@ -328,14 +334,20 @@ export default function Home() {
         isFahrenheit={isFahrenheit}
         convertTemp={convertTemp}
       />
-      <Settings
-        isFahrenheit={isFahrenheit}
-        handleTempChange={handleTempChange}
-        isMilitary={isMilitary}
-        handleTimeChange={handleTimeChange}
-        askNotificationPermission={AskNotificationPermission}
-        notificationPermission={notificationPermission}
-      />
+
+      {isSettingsOpen && (
+        <div className="settings-overlay">
+          <Settings
+            isFahrenheit={isFahrenheit}
+            handleTempChange={handleTempChange}
+            isMilitary={isMilitary}
+            handleTimeChange={handleTimeChange}
+            askNotificationPermission={AskNotificationPermission}
+            notificationPermission={notificationPermission}
+            closeSettings={toggleSettings}
+          />
+        </div>
+      )}
     </main>
   );
 }
