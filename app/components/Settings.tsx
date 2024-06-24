@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { WiDaySunny, WiRain } from 'react-icons/wi'; // import other icons as needed
 import { ChangeEvent } from 'react';
 import NotifyUser from '../NotifyUser';
+import ThemeSwitcher from './ThemeSwitcher';
 
 interface SettingsProps {
   handleTempChange: (event: ChangeEvent<HTMLInputElement>) => void;
@@ -237,26 +238,7 @@ const ColorSetting = () => {
   return (
     <div className="colorSettingContainer">
       <h2 className="settingTitle">Theme</h2>
-      <form>
-        <div className="option">
-          <label htmlFor="darkMode">Dark Mode</label>
-          <input
-            type="radio"
-            id="darkMode"
-            name="darkMode"
-            value="darkMode"
-          ></input>
-        </div>
-        <div className="option">
-          <label htmlFor="lightMode">Light Mode</label>
-          <input
-            type="radio"
-            id="lightMode"
-            name="lightMode"
-            value="lightMode"
-          ></input>
-        </div>
-      </form>
+      <ThemeSwitcher/>
     </div>
   );
 };

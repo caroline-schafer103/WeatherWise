@@ -13,7 +13,9 @@ import MapComponent from "./components/MapComponent";
 import React, { useState, useEffect } from 'react';
 import getCurrentEasternTimeHour from '../backend/time';
 import NotifyUser from './NotifyUser';
-
+import Providers from '../context/ThemeContext';
+import City from './components/CityComparator';
+import CityComparator from './components/CityComparator';
 
 const WEATHER_CODES: { [key: string]: string } = {
   '0': 'Clear Sky',
@@ -44,8 +46,13 @@ const WEATHER_CODES: { [key: string]: string } = {
   '99': 'Thunderstorm',
 };
 
+
+
+
 export default function Home() {
   const [search, setSearch] = useState('');
+  const [searchCity1, setSearchCity1] = useState('');
+  const [searchCity2, setSearchCity2] = useState('');
   const [city, setCity] = useState('');
   const [weatherData, setWeatherData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -257,6 +264,9 @@ export default function Home() {
       if (hour > 12) {
         hour = hour - 12;
         m = 'PM';
+      }
+      else if (hour === 12) {
+        m = "PM"
       } else {
         m = 'AM';
         if (hour == 0) {
@@ -280,16 +290,16 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
-      <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
+    <Providers>
+      <main>
+        <Navbar search={search} setSearch={setSearch} handleEnter={handleEnter} />
 
-      <DateDisplay />
+        <DateDisplay />
 
-      <CityDisplay
-        city={weatherData?.name || ''}
-        stateOrCountry={weatherData?.sys?.country || ''}
-      />
-
+        <CityDisplay
+          city={weatherData?.name || ''}
+          stateOrCountry={weatherData?.sys?.country || ''}
+        />
       <HourlyForecast
         forecastData={hourlyforecastData}
         isFahrenheit={isFahrenheit}
@@ -317,9 +327,24 @@ export default function Home() {
 
         notificationPermission= {notificationPermission}
         />
-
+         <CityComparator
+          city = "Boston"
+          stateOrCountry = "MA"
+          hourlyData={hourlyforecastData}
+          isFahrenheit = {true}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+          temperature={50}
+          precipatation='cloudy'
+          chanceOfRain={40}
+          wind={40}
+          humidity={40}
+          setSearch={setSearch}
+          search={search}
+          handleEnter={handleEnter}
+        />
       <MapComponent />
-
-    </main>
+    </main> 
+    </Providers>
   );
 }

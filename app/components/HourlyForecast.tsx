@@ -29,17 +29,17 @@ const HourlyForecast: React.FC<HourlyForecastProps> = ({
 }) => {
   const getIcon = (weather: String) => {
     if (weather === 'Clear Sky') {
-      return <WiDaySunny className="sunny" size={45} />;
+      return <WiDaySunny className="sunny"/>;
     } else if (weather === 'Rain') {
-      return <WiRain className="rain" size={45} />;
+      return <WiRain className="rain"/>;
     } else if (weather === 'Cloudy') {
-      return <WiCloudy className="cloudy" size={45} />;
+      return <WiCloudy className="cloudy"/>;
     } else if (weather === 'Fog') {
-      return <WiFog className="fog" size={45} />;
+      return <WiFog className="fog"/>;
     } else if (weather === 'Snow') {
-      return <WiSnow className="snow" size={45} />;
+      return <WiSnow className="snow"/>;
     } else if (weather === 'Thunderstorm') {
-      return <WiThunderstorm className="thunderstorm" size={45} />;
+      return <WiThunderstorm className="thunderstorm"/>;
     }
   };
 
