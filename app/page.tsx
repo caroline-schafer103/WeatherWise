@@ -344,7 +344,7 @@ export default function Home() {
         <section ref = {dailyConditionsSection}>
           <WeatherConditions
             temperature={temperature}
-            precipatation={precipatation}
+            precipitation={precipitation}
             chanceOfRain={chanceOfRain}
             wind={wind}
             humidity={humidity}
