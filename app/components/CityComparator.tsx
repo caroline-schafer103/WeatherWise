@@ -48,38 +48,43 @@ const CityComparator: React.FC<CityProps> = ({
 }) => {
   return (
     <div className="cityComparatorContainer">
-      <City
-        city="Boston"
-        stateOrCountry="MA"
-        hourlyData={hourlyData}
-        isFahrenheit={true}
-        convertTemp={convertTemp}
-        convertTime={convertTime}
-        temperature={50}
-        precipitation="cloudy"
-        chanceOfRain={40}
-        wind={40}
-        humidity={40}
-        setSearch={setSearch}
-        search={search}
-        handleEnter={handleEnter}
-      />
-      <City
-        city="Boston"
-        stateOrCountry="MA"
-        hourlyData={hourlyData}
-        isFahrenheit={true}
-        convertTemp={convertTemp}
-        convertTime={convertTime}
-        temperature={50}
-        precipitation="cloudy"
-        chanceOfRain={40}
-        wind={40}
-        humidity={40}
-        setSearch={setSearch}
-        search={search}
-        handleEnter={handleEnter}
-      />
+      <div className = "title">
+        <h1>City Comparator</h1>
+      </div>
+      <div className = "cities">
+        <City
+          city="Boston"
+          stateOrCountry="MA"
+          hourlyData={hourlyData}
+          isFahrenheit={true}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+          temperature={50}
+          precipitation="cloudy"
+          chanceOfRain={40}
+          wind={40}
+          humidity={40}
+          setSearch={setSearch}
+          search={search}
+          handleEnter={handleEnter}
+        />
+        <City
+          city="Boston"
+          stateOrCountry="MA"
+          hourlyData={hourlyData}
+          isFahrenheit={true}
+          convertTemp={convertTemp}
+          convertTime={convertTime}
+          temperature={50}
+          precipitation="cloudy"
+          chanceOfRain={40}
+          wind={40}
+          humidity={40}
+          setSearch={setSearch}
+          search={search}
+          handleEnter={handleEnter}
+        />
+      </div>
     </div>
   );
 };

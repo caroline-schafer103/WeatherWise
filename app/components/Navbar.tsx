@@ -7,9 +7,10 @@ import React, {
   useRef,
   RefObject,
 } from 'react';
-import { FaCalendarAlt, FaMapMarkerAlt, FaCog } from 'react-icons/fa';
+import { FaCalendarAlt, FaMapMarkerAlt, FaCog, FaBars } from 'react-icons/fa';
 
 type NavProps = {
+  topSection: RefObject<HTMLElement>;
   hourlySection: RefObject<HTMLElement>;
   dailyConditionsSection: RefObject<HTMLElement>;
   weeklySection: RefObject<HTMLElement>;
@@ -18,21 +19,37 @@ type NavProps = {
 };
 
 const Navbar: React.FC<NavProps> = ({
+  topSection,
   hourlySection,
   dailyConditionsSection,
   weeklySection,
   comparatorSection,
   toggleSettings,
 }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navbarHeight = 90; // Set the height of your fixed navbar here
+
   const scrollToSection = (ref: RefObject<HTMLElement>) => {
-    ref.current?.scrollIntoView({ behavior: 'smooth' });
+    if (ref.current) {
+      const topPosition = ref.current.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+      window.scrollTo({
+        top: topPosition,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
   };
 
   return (
     <nav>
       <div className="navbar-container">
         <div className="navbar-left">
-          <h1>Weather Wise</h1>
+          <button onClick={() => scrollToSection(topSection)}>
+            <h1>WeatherWise</h1>
+          </button>
         </div>
         <div className="navbar-center">
           <button onClick={() => scrollToSection(hourlySection)}>
@@ -52,8 +69,27 @@ const Navbar: React.FC<NavProps> = ({
           <button className="icon-button" onClick={toggleSettings}>
             <FaCog className="navbar-icon" />
           </button>
+          <button className="hamburger" onClick={toggleMenu}>
+            <FaBars className="navbar-icon" />
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <div className="navbar-dropdown">
+          <button onClick={() => { scrollToSection(hourlySection); toggleMenu(); }}>
+            Hourly Forecast
+          </button>
+          <button onClick={() => { scrollToSection(dailyConditionsSection); toggleMenu(); }}>
+            Today&apos;s Weather
+          </button>
+          <button onClick={() => { scrollToSection(weeklySection); toggleMenu(); }}>
+            Weekly Forecast
+          </button>
+          <button onClick={() => { scrollToSection(comparatorSection); toggleMenu(); }}>
+            Compare Cities
+          </button>
+        </div>
+      )}
     </nav>
   );
 };

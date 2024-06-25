@@ -77,26 +77,28 @@ const TemperatureSetting: React.FC<TempProps> = ({
     <div className="tempSettingContainer">
       <h2 className="settingTitle">Temperature</h2>
       <form>
-        <label>
-          <input
-            type="radio"
-            name="temperature"
-            value="fahrenheit"
-            checked={isFahrenheit}
-            onChange={handleTempChange}
-          />
-          Fahrenheit
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="temperature"
-            value="celsius"
-            checked={!isFahrenheit}
-            onChange={handleTempChange}
-          />
-          Celsius
-        </label>
+        <div className = "options">
+          <label>
+            <input
+              type="radio"
+              name="temperature"
+              value="fahrenheit"
+              checked={isFahrenheit}
+              onChange={handleTempChange}
+            />
+            Fahrenheit
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="temperature"
+              value="celsius"
+              checked={!isFahrenheit}
+              onChange={handleTempChange}
+            />
+            Celsius
+          </label>
+        </div>
       </form>
     </div>
   );
@@ -107,26 +109,28 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
     <div className="timeSettingContainer">
       <h2 className="settingTitle">Time</h2>
       <form>
-        <label>
-          <input
-            type="radio"
-            name="time"
-            value="military"
-            checked={isMilitary}
-            onChange={handleTimeChange}
-          />
-          Military
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="time"
-            value="regular"
-            checked={!isMilitary}
-            onChange={handleTimeChange}
-          />
-          Regular
-        </label>
+        <div className = "options">
+          <label>
+            <input
+              type="radio"
+              name="time"
+              value="military"
+              checked={isMilitary}
+              onChange={handleTimeChange}
+            />
+            Military
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="time"
+              value="regular"
+              checked={!isMilitary}
+              onChange={handleTimeChange}
+            />
+            Regular
+          </label>
+        </div>
       </form>
     </div>
   );
@@ -194,46 +198,48 @@ const NotificationSetting: React.FC<NotificationProps> = ({
   return (
     <div className="notificationSettingContainer">
       <h2 className="settingTitle">Notifications</h2>
-      <label>
-        Enable Notifications:
-        <input
-          type="checkbox"
-          checked={areNotificationsEnabled}
-          onChange={handleCheckboxChange}
-        />
-      </label>
-      <label>
-        Show Current Temperature:
-        <input
-          type="checkbox"
-          checked={currentTemp}
-          onChange={handleCustomizationChange(setCurrentTemp)}
-        />
-      </label>
-      <label>
-        Show Highs and Lows:
-        <input
-          type="checkbox"
-          checked={highsAndLows}
-          onChange={handleCustomizationChange(setHighsAndLows)}
-        />
-      </label>
-      <label>
-        Show Current Conditions:
-        <input
-          type="checkbox"
-          checked={currentConditions}
-          onChange={handleCustomizationChange(setCurrentConditions)}
-        />
-      </label>
-      <label>
-        Show Next Rain:
-        <input
-          type="checkbox"
-          checked={nextRain}
-          onChange={handleCustomizationChange(setNextRain)}
-        />
-      </label>
+      <div className = "options">
+        <label>
+          Enable Notifications:
+          <input
+            type="checkbox"
+            checked={areNotificationsEnabled}
+            onChange={handleCheckboxChange}
+          />
+        </label>
+        <label>
+          Show Current Temperature:
+          <input
+            type="checkbox"
+            checked={currentTemp}
+            onChange={handleCustomizationChange(setCurrentTemp)}
+          />
+        </label>
+        <label>
+          Show Highs and Lows:
+          <input
+            type="checkbox"
+            checked={highsAndLows}
+            onChange={handleCustomizationChange(setHighsAndLows)}
+          />
+        </label>
+        <label>
+          Show Current Conditions:
+          <input
+            type="checkbox"
+            checked={currentConditions}
+            onChange={handleCustomizationChange(setCurrentConditions)}
+          />
+        </label>
+        <label>
+          Show Next Rain:
+          <input
+            type="checkbox"
+            checked={nextRain}
+            onChange={handleCustomizationChange(setNextRain)}
+          />
+        </label>
+      </div>
     </div>
   );
 };

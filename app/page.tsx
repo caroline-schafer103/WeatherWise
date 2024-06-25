@@ -289,6 +289,7 @@ export default function Home() {
     }
   }, []);
 
+  const topSection = useRef(null);
   const hourlySection = useRef(null);
   const dailyConditionsSection = useRef(null);
   const weeklySection = useRef(null);
@@ -296,21 +297,25 @@ export default function Home() {
 
   return (
     <Providers>
+      <section ref = {topSection}>
       <main className={isSettingsOpen ? 'blurred' : ''}>
         <Navbar
+          topSection = {topSection}
           hourlySection={hourlySection}
           dailyConditionsSection={dailyConditionsSection}
           weeklySection={weeklySection}
           comparatorSection={comparatorSection}
           toggleSettings={toggleSettings}
         />
+        
+          <DateDisplay />
+
         <Search
           search={search}
           setSearch={setSearch}
           handleEnter={handleEnter}
         />
 
-        <DateDisplay />
 
         <CityDisplay
           city={weatherData?.name || ''}
@@ -362,8 +367,10 @@ export default function Home() {
             handleEnter={handleEnter}
           />
         </section>
-        <MapComponent />
+        {/* <MapComponent /> */}
       </main>
+      </section>
+
 
       {isSettingsOpen && (
         <div className="settings-overlay">
