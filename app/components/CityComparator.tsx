@@ -48,10 +48,10 @@ const CityComparator: React.FC<CityProps> = ({
 }) => {
   return (
     <div className="cityComparatorContainer">
-      <div className = "title">
+      <div className="title">
         <h1>City Comparator</h1>
       </div>
-      <div className = "cities">
+      <div className="cities">
         <City
           city="Boston"
           stateOrCountry="MA"

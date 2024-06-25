@@ -297,80 +297,78 @@ export default function Home() {
 
   return (
     <Providers>
-      <section ref = {topSection}>
-      <main className={isSettingsOpen ? 'blurred' : ''}>
-        <Navbar
-          topSection = {topSection}
-          hourlySection={hourlySection}
-          dailyConditionsSection={dailyConditionsSection}
-          weeklySection={weeklySection}
-          comparatorSection={comparatorSection}
-          toggleSettings={toggleSettings}
-        />
-        
+      <section ref={topSection}>
+        <main className={isSettingsOpen ? 'blurred' : ''}>
+          <Navbar
+            topSection={topSection}
+            hourlySection={hourlySection}
+            dailyConditionsSection={dailyConditionsSection}
+            weeklySection={weeklySection}
+            comparatorSection={comparatorSection}
+            toggleSettings={toggleSettings}
+          />
+
           <DateDisplay />
 
-        <Search
-          search={search}
-          setSearch={setSearch}
-          handleEnter={handleEnter}
-        />
-
-
-        <CityDisplay
-          city={weatherData?.name || ''}
-          stateOrCountry={weatherData?.sys?.country || ''}
-        />
-
-        <section ref={hourlySection}>
-          <HourlyForecast
-            forecastData={hourlyforecastData}
-            isFahrenheit={isFahrenheit}
-            convertTemp={convertTemp}
-            convertTime={convertTime}
-          />
-        </section>
-
-        <section ref={dailyConditionsSection}>
-          <WeatherConditions
-            temperature={temperature}
-            precipitation={precipitation}
-            chanceOfRain={chanceOfRain}
-            wind={wind}
-            humidity={humidity}
-          />
-        </section>
-
-        <section ref={weeklySection}>
-          <WeeklyForecast
-            weeklyForecastData={weeklyforecastData}
-            isFahrenheit={isFahrenheit}
-            convertTemp={convertTemp}
-          />
-        </section>
-
-        <section ref={comparatorSection}>
-          <CityComparator
-            city="Boston"
-            stateOrCountry="MA"
-            hourlyData={hourlyforecastData}
-            isFahrenheit={true}
-            convertTemp={convertTemp}
-            convertTime={convertTime}
-            temperature={50}
-            precipitation="cloudy"
-            chanceOfRain={40}
-            wind={40}
-            humidity={40}
-            setSearch={setSearch}
+          <Search
             search={search}
+            setSearch={setSearch}
             handleEnter={handleEnter}
           />
-        </section>
-        {/* <MapComponent /> */}
-      </main>
-      </section>
 
+          <CityDisplay
+            city={weatherData?.name || ''}
+            stateOrCountry={weatherData?.sys?.country || ''}
+          />
+
+          <section ref={hourlySection}>
+            <HourlyForecast
+              forecastData={hourlyforecastData}
+              isFahrenheit={isFahrenheit}
+              convertTemp={convertTemp}
+              convertTime={convertTime}
+            />
+          </section>
+
+          <section ref={dailyConditionsSection}>
+            <WeatherConditions
+              temperature={temperature}
+              precipitation={precipitation}
+              chanceOfRain={chanceOfRain}
+              wind={wind}
+              humidity={humidity}
+            />
+          </section>
+
+          <section ref={weeklySection}>
+            <WeeklyForecast
+              weeklyForecastData={weeklyforecastData}
+              isFahrenheit={isFahrenheit}
+              convertTemp={convertTemp}
+            />
+          </section>
+
+          <section ref={comparatorSection}>
+            <CityComparator
+              city="Boston"
+              stateOrCountry="MA"
+              hourlyData={hourlyforecastData}
+              isFahrenheit={true}
+              convertTemp={convertTemp}
+              convertTime={convertTime}
+              temperature={50}
+              precipitation="cloudy"
+              chanceOfRain={40}
+              wind={40}
+              humidity={40}
+              setSearch={setSearch}
+              search={search}
+              handleEnter={handleEnter}
+            />
+          </section>
+          {/* <MapComponent /> */}
+        </main>
+      </section>
 
       {isSettingsOpen && (
         <div className="settings-overlay">

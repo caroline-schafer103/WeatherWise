@@ -31,7 +31,10 @@ const Navbar: React.FC<NavProps> = ({
 
   const scrollToSection = (ref: RefObject<HTMLElement>) => {
     if (ref.current) {
-      const topPosition = ref.current.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+      const topPosition =
+        ref.current.getBoundingClientRect().top +
+        window.pageYOffset -
+        navbarHeight;
       window.scrollTo({
         top: topPosition,
         behavior: 'smooth',
@@ -76,16 +79,36 @@ const Navbar: React.FC<NavProps> = ({
       </div>
       {menuOpen && (
         <div className="navbar-dropdown">
-          <button onClick={() => { scrollToSection(hourlySection); toggleMenu(); }}>
+          <button
+            onClick={() => {
+              scrollToSection(hourlySection);
+              toggleMenu();
+            }}
+          >
             Hourly Forecast
           </button>
-          <button onClick={() => { scrollToSection(dailyConditionsSection); toggleMenu(); }}>
+          <button
+            onClick={() => {
+              scrollToSection(dailyConditionsSection);
+              toggleMenu();
+            }}
+          >
             Today&apos;s Weather
           </button>
-          <button onClick={() => { scrollToSection(weeklySection); toggleMenu(); }}>
+          <button
+            onClick={() => {
+              scrollToSection(weeklySection);
+              toggleMenu();
+            }}
+          >
             Weekly Forecast
           </button>
-          <button onClick={() => { scrollToSection(comparatorSection); toggleMenu(); }}>
+          <button
+            onClick={() => {
+              scrollToSection(comparatorSection);
+              toggleMenu();
+            }}
+          >
             Compare Cities
           </button>
         </div>

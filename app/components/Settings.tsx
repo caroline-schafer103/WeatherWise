@@ -77,7 +77,7 @@ const TemperatureSetting: React.FC<TempProps> = ({
     <div className="tempSettingContainer">
       <h2 className="settingTitle">Temperature</h2>
       <form>
-        <div className = "options">
+        <div className="options">
           <label>
             <input
               type="radio"
@@ -109,7 +109,7 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
     <div className="timeSettingContainer">
       <h2 className="settingTitle">Time</h2>
       <form>
-        <div className = "options">
+        <div className="options">
           <label>
             <input
               type="radio"
@@ -198,7 +198,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
   return (
     <div className="notificationSettingContainer">
       <h2 className="settingTitle">Notifications</h2>
-      <div className = "options">
+      <div className="options">
         <label>
           Enable Notifications:
           <input

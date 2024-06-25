@@ -112,7 +112,7 @@ nav {
   position: fixed;
   top: 90px; /* Adjust this value as needed */
   border-radius: 10px;
-  border: 1px solid var(--textColor)
+  border: 1px solid var(--textColor);
 }
 
 .navbar-dropdown button {
@@ -128,7 +128,6 @@ nav {
   display: none;
 }
 
-
 .navbar-right {
   display: flex;
   align-items: center;
@@ -138,7 +137,6 @@ nav {
   font-size: 24px;
   margin-left: 20px;
 }
-
 
 .searchContainer {
   margin-top: 20px;
@@ -377,7 +375,7 @@ nav {
   border-radius: 10px;
   padding: 50px;
   z-index: 1001;
-  color: var(--textColor)
+  color: var(--textColor);
 }
 
 .settingContainer h1 {
@@ -388,7 +386,7 @@ nav {
 .settingsContainer hr {
   margin: 15px 0;
   border: none;
-  border-top: 1px solid #000
+  border-top: 1px solid #000;
 }
 
 .close-button {
@@ -406,13 +404,11 @@ nav {
   color: var(--d2);
 }
 
-.settingTitle{
+.settingTitle {
   font-size: 1.2rem;
   margin-bottom: 10px;
-  color: var(--locationColor)
+  color: var(--locationColor);
 }
-
-
 
 .notificationSettingContainer label,
 .tempSettingContainer label,
@@ -466,7 +462,6 @@ nav {
   flex-direction: row-reverse; /* Reverse order to place checkbox on the left */
 }
 
-
 /* Ensure checkboxes and radio buttons are aligned to the left */
 .tempSettingContainer input[type='radio'],
 .timeSettingContainer input[type='radio'],
@@ -481,7 +476,7 @@ nav {
   align-items: start;
 }
 
-.cityComparatorContainer{
+.cityComparatorContainer {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -490,7 +485,7 @@ nav {
   margin-top: 50px;
 }
 
-.cityComparatorContainer .title h1{
+.cityComparatorContainer .title h1 {
   font-size: 40px;
   font-weight: bold;
   color: var(--locationColor);
@@ -625,15 +620,14 @@ nav {
   font-size: 75px;
 }
 
-
 @media (max-width: 1050px) {
-  .navbar-center{
+  .navbar-center {
     display: none;
   }
   .hamburger {
     display: block; /* Show icon buttons on smaller screens */
   }
-  .navbar-dropdown{
+  .navbar-dropdown {
     display: flex;
   }
   .navbar-left h1 {
@@ -641,7 +635,7 @@ nav {
     font-weight: bold;
     margin-left: 20px;
   }
-  
+
   .navbar-dropdown {
     display: flex;
     right: 5px;
@@ -747,119 +741,121 @@ nav {
     padding: 20px;
     font-size: 20px;
   }
-.cityComparatorContainer{
-  margin-top: 30px;
-}
-.cityComparatorContainer .title h1{
-  font-size: 35px;
-}
-.cityComparatorContainer .cities {
-  margin-top: 30px;
-}
-.cityComparatorContainer .cityContainer .search-input {
-  width: 200px;
-}
-.cityComparatorContainer .cityContainer .cityDisplayContainer .city {
-  font-size: 30px;
-  padding: 3px;
-  letter-spacing: 4px;
-}
-.cityComparatorContainer .cityContainer .cityDisplayContainer .stateOrCountry {
-  font-size: 20px;
-  padding: 4px;
-}
-.cityComparatorContainer .cityContainer .hourlyForecastContainer .card {
-  font-size: 10px;
-  padding-right: 7px;
-  padding-left: 7px;
-  margin: 4px;
-}
-.cityComparatorContainer .cityContainer .hourlyForecastContainer .time {
-  font-size: 9px;
-}
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  h2 {
-  font-size: 12px;
-}
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  h3 {
-  font-size: 12px;
-}
+  .cityComparatorContainer {
+    margin-top: 30px;
+  }
+  .cityComparatorContainer .title h1 {
+    font-size: 35px;
+  }
+  .cityComparatorContainer .cities {
+    margin-top: 30px;
+  }
+  .cityComparatorContainer .cityContainer .search-input {
+    width: 200px;
+  }
+  .cityComparatorContainer .cityContainer .cityDisplayContainer .city {
+    font-size: 30px;
+    padding: 3px;
+    letter-spacing: 4px;
+  }
+  .cityComparatorContainer
+    .cityContainer
+    .cityDisplayContainer
+    .stateOrCountry {
+    font-size: 20px;
+    padding: 4px;
+  }
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .card {
+    font-size: 10px;
+    padding-right: 7px;
+    padding-left: 7px;
+    margin: 4px;
+  }
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .time {
+    font-size: 9px;
+  }
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    h2 {
+    font-size: 12px;
+  }
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    h3 {
+    font-size: 12px;
+  }
 
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .cloudy,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .sunny,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .rain,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .fog,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .snow,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .thunderstorm,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .tempHot,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .tempMild,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .tempCold,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .wind,
-.cityComparatorContainer
-  .cityContainer
-  .WeatherConditionsContainer
-  .condition-card
-  .humidity {
-  font-size: 50px;
-}
-
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .cloudy,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .sunny,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .rain,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .fog,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .snow,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .thunderstorm,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .tempHot,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .tempMild,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .tempCold,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .wind,
+  .cityComparatorContainer
+    .cityContainer
+    .WeatherConditionsContainer
+    .condition-card
+    .humidity {
+    font-size: 50px;
+  }
 }
 
 @media (max-width: 550px) {
-  .navbar-center{
+  .navbar-center {
     display: none;
   }
   .hamburger {
     display: block; /* Show icon buttons on smaller screens */
   }
-  .navbar-dropdown{
+  .navbar-dropdown {
     display: flex;
   }
   .navbar-left h1 {
@@ -870,7 +866,7 @@ nav {
   .navbar-icon {
     font-size: 20px;
   }
-  .navbar-dropdown{
+  .navbar-dropdown {
     top: 80px; /* Adjust this value as needed */
   }
   .navbar-dropdown button {
@@ -978,17 +974,17 @@ nav {
     padding: 20px;
     font-size: 20px;
   }
-  .cityComparatorContainer{
+  .cityComparatorContainer {
     margin-top: 20px;
   }
-  .cityComparatorContainer .title h1{
+  .cityComparatorContainer .title h1 {
     font-size: 25px;
   }
   .cityComparatorContainer .cities {
     width: 90%;
     margin-top: 30px;
   }
-  .cityComparatorContainer .cityContainer{
+  .cityComparatorContainer .cityContainer {
     width: 47%;
   }
   .cityComparatorContainer .cityContainer .search-input {
@@ -1000,7 +996,10 @@ nav {
     padding: 2px;
     letter-spacing: 3px;
   }
-  .cityComparatorContainer .cityContainer .cityDisplayContainer .stateOrCountry {
+  .cityComparatorContainer
+    .cityContainer
+    .cityDisplayContainer
+    .stateOrCountry {
     font-size: 15px;
     padding: 2px;
   }
@@ -1010,26 +1009,11 @@ nav {
     padding-left: 5px;
     margin: 2px;
   }
-  .cityComparatorContainer
-    .cityContainer
-    .hourlyForecastContainer
-    .cloudy,
-  .cityComparatorContainer
-    .cityContainer
-    .hourlyForecastContainer
-    .sunny,
-  .cityComparatorContainer
-    .cityContainer
-    .hourlyForecastContainer
-    .rain,
-  .cityComparatorContainer
-    .cityContainer
-    .hourlyForecastContainer
-    .fog,
-  .cityComparatorContainer
-    .cityContainer
-    .hourlyForecastContainer
-    .snow,
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .cloudy,
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .sunny,
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .rain,
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .fog,
+  .cityComparatorContainer .cityContainer .hourlyForecastContainer .snow,
   .cityComparatorContainer
     .cityContainer
     .hourlyForecastContainer
@@ -1053,7 +1037,7 @@ nav {
     h3 {
     font-size: 9px;
   }
-  
+
   .cityComparatorContainer
     .cityContainer
     .WeatherConditionsContainer
