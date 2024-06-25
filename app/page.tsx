@@ -17,6 +17,7 @@ import NotifyUser from './NotifyUser';
 import Providers from '../context/ThemeContext';
 import City from './components/CityComparator';
 import CityComparator from './components/CityComparator';
+import NotificationManager from './components/NotificationManager';
 
 const WEATHER_CODES: { [key: string]: string } = {
   '0': 'Clear Sky',
@@ -277,9 +278,6 @@ export default function Home() {
     }
   };
 
-  const [notificationPermission, setNotificationPermission] = useState(
-    typeof Notification !== 'undefined' ? Notification.permission : 'denied'
-  );
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -294,6 +292,45 @@ export default function Home() {
   const dailyConditionsSection = useRef(null);
   const weeklySection = useRef(null);
   const comparatorSection = useRef(null);
+
+
+  
+  const [notificationPermission, setNotificationPermission] = useState(
+    typeof Notification !== 'undefined' ? Notification.permission : 'denied'
+  );
+  const [areNotificationsEnabled, setAreNotificationsEnabled] = useLocalStorage("areNotificationsEnabled", false);
+  const [currentTemp, setCurrentTemp] = useLocalStorage("currentTemp", areNotificationsEnabled);
+  const [highsAndLows, setHighsAndLows] = useLocalStorage('highsAndLows', areNotificationsEnabled);
+  const [currentConditions, setCurrentConditions] = useLocalStorage('currentConditions', areNotificationsEnabled);
+  const [nextRain, setNextRain] = useLocalStorage("nextRain", areNotificationsEnabled);
+
+
+  let cityName = 'New York'; //default
+
+  useEffect(() => {
+    // This code will run after the component is mounted on the client side
+    let inputElement = document.querySelector('.search-input');
+
+    if (inputElement !== null) {
+      cityName = (inputElement as HTMLInputElement).value;
+      // Use cityName or update state as needed
+    }
+
+  }, []); // Empty dependency array means this effect runs only once after mount
+
+
+  const handleCheckboxChange = () => {
+    if (!areNotificationsEnabled && notificationPermission !== 'granted') {
+      AskNotificationPermission();
+    }
+    setAreNotificationsEnabled(!areNotificationsEnabled);
+  };
+
+  const handleCustomizationChange =
+    (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => () => {
+      setCheckboxState((prevState: boolean) => !prevState);
+    };
+
 
   return (
     <Providers>
@@ -380,9 +417,30 @@ export default function Home() {
             askNotificationPermission={AskNotificationPermission}
             notificationPermission={notificationPermission}
             closeSettings={toggleSettings}
+            areNotificationsEnabled = {areNotificationsEnabled}
+            handleCheckboxChange={handleCheckboxChange}
+            currentTemp={currentTemp}
+            handleCustomizationChange={handleCustomizationChange}
+            setCurrentTemp = {setCurrentTemp}
+            highsAndLows={highsAndLows}
+            setHighsAndLows={setHighsAndLows}
+            currentConditions={currentConditions}
+            setCurrentConditions={setCurrentConditions}
+            nextRain={nextRain}
+            setNextRain={setNextRain}
           />
         </div>
       )}
+      <NotificationManager
+        areNotificationsEnabled={areNotificationsEnabled}
+        notificationPermission={notificationPermission}
+        currentConditions={currentConditions}
+        currentTemp={currentTemp}
+        highsAndLows={highsAndLows}
+        nextRain={nextRain}
+        isFahrenheit={isFahrenheit}
+        cityName={cityName}
+        />
     </Providers>
   );
 }

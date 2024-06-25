@@ -13,6 +13,17 @@ interface SettingsProps {
   notificationPermission: string;
   askNotificationPermission: () => void;
   closeSettings: () => void;
+  areNotificationsEnabled: boolean;
+  handleCheckboxChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  currentTemp: boolean;
+  handleCustomizationChange: (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => (event: ChangeEvent<HTMLInputElement>) => void;
+  setCurrentTemp: () => void;
+  highsAndLows: boolean;
+  setHighsAndLows: () => void;
+  currentConditions: boolean;
+  setCurrentConditions: () => void;
+  nextRain: boolean;
+  setNextRain: () => void; 
 }
 
 interface TempProps {
@@ -29,6 +40,17 @@ interface NotificationProps {
   isFahrenheit: boolean;
   notificationPermission: string;
   askNotificationPermission: () => void;
+  areNotificationsEnabled: boolean;
+  handleCheckboxChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  currentTemp: boolean;
+  handleCustomizationChange: (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => (event: ChangeEvent<HTMLInputElement>) => void;
+  setCurrentTemp: () => void;
+  highsAndLows: boolean;
+  setHighsAndLows: () => void;
+  currentConditions: boolean;
+  setCurrentConditions: () => void;
+  nextRain: boolean;
+  setNextRain: () => void; 
 }
 
 const Settings: React.FC<SettingsProps> = ({
@@ -39,6 +61,17 @@ const Settings: React.FC<SettingsProps> = ({
   notificationPermission,
   askNotificationPermission,
   closeSettings,
+  areNotificationsEnabled,
+  handleCheckboxChange,
+  currentTemp,
+  handleCustomizationChange,
+  setCurrentTemp,
+  highsAndLows,
+  setHighsAndLows,
+  currentConditions,
+  setCurrentConditions,
+  nextRain,
+  setNextRain
 }) => {
   return (
     <div className="settingsContainer">
@@ -51,6 +84,17 @@ const Settings: React.FC<SettingsProps> = ({
         notificationPermission={notificationPermission}
         askNotificationPermission={askNotificationPermission}
         isFahrenheit={isFahrenheit}
+        areNotificationsEnabled = {areNotificationsEnabled}
+        handleCheckboxChange={handleCheckboxChange}
+        currentTemp={currentTemp}
+        handleCustomizationChange={handleCustomizationChange}
+        setCurrentTemp={setCurrentTemp}
+        highsAndLows={highsAndLows}
+        setHighsAndLows={setHighsAndLows}
+        currentConditions={currentConditions}
+        setCurrentConditions={setCurrentConditions}
+        nextRain={nextRain}
+        setNextRain={setNextRain}
       />
       <hr />
       <TemperatureSetting
@@ -140,61 +184,19 @@ const NotificationSetting: React.FC<NotificationProps> = ({
   notificationPermission,
   askNotificationPermission,
   isFahrenheit,
+  areNotificationsEnabled,
+  handleCheckboxChange,
+  currentTemp,
+  handleCustomizationChange,
+  setCurrentTemp,
+  highsAndLows,
+  setHighsAndLows,
+  currentConditions, 
+  setCurrentConditions,
+  nextRain,
+  setNextRain 
 }) => {
-  const [areNotificationsEnabled, setAreNotificationsEnabled] = useState(false);
-  const [currentTemp, setCurrentTemp] = useState(areNotificationsEnabled);
-  const [highsAndLows, setHighsAndLows] = useState(areNotificationsEnabled);
-  const [currentConditions, setCurrentConditions] = useState(
-    areNotificationsEnabled
-  );
-  const [nextRain, setNextRain] = useState(areNotificationsEnabled);
-  let inputElement = document.querySelector('.search-input');
-
-  let cityName = 'New York'; //default
-  if (inputElement !== null) {
-    cityName = (inputElement as HTMLInputElement).value;
-    // Use inputValue...
-  }
-  const handleCheckboxChange = () => {
-    if (!areNotificationsEnabled && notificationPermission !== 'granted') {
-      askNotificationPermission();
-    }
-    setAreNotificationsEnabled(!areNotificationsEnabled);
-  };
-
-  const handleCustomizationChange =
-    (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => () => {
-      setCheckboxState((prevState: boolean) => !prevState);
-    };
-
-  useEffect(() => {
-    const notifyInterval = setInterval(() => {
-      console.log(areNotificationsEnabled);
-      if (notificationPermission === 'granted' && areNotificationsEnabled) {
-        console.log('running');
-        console.log(areNotificationsEnabled);
-        NotifyUser(
-          currentConditions,
-          currentTemp,
-          highsAndLows,
-          nextRain,
-          isFahrenheit,
-          cityName
-        );
-      }
-    }, 10000);
-
-    return () => clearInterval(notifyInterval); // clear interval on unmount
-  }, [
-    notificationPermission,
-    areNotificationsEnabled,
-    currentTemp,
-    highsAndLows,
-    currentConditions,
-    nextRain,
-    isFahrenheit,
-  ]);
-
+  
   return (
     <div className="notificationSettingContainer">
       <h2 className="settingTitle">Notifications</h2>
