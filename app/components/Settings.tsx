@@ -16,14 +16,16 @@ interface SettingsProps {
   areNotificationsEnabled: boolean;
   handleCheckboxChange: (event: ChangeEvent<HTMLInputElement>) => void;
   currentTemp: boolean;
-  handleCustomizationChange: (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => (event: ChangeEvent<HTMLInputElement>) => void;
+  handleCustomizationChange: (
+    setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>
+  ) => (event: ChangeEvent<HTMLInputElement>) => void;
   setCurrentTemp: () => void;
   highsAndLows: boolean;
   setHighsAndLows: () => void;
   currentConditions: boolean;
   setCurrentConditions: () => void;
   nextRain: boolean;
-  setNextRain: () => void; 
+  setNextRain: () => void;
 }
 
 interface TempProps {
@@ -43,14 +45,16 @@ interface NotificationProps {
   areNotificationsEnabled: boolean;
   handleCheckboxChange: (event: ChangeEvent<HTMLInputElement>) => void;
   currentTemp: boolean;
-  handleCustomizationChange: (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => (event: ChangeEvent<HTMLInputElement>) => void;
+  handleCustomizationChange: (
+    setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>
+  ) => (event: ChangeEvent<HTMLInputElement>) => void;
   setCurrentTemp: () => void;
   highsAndLows: boolean;
   setHighsAndLows: () => void;
   currentConditions: boolean;
   setCurrentConditions: () => void;
   nextRain: boolean;
-  setNextRain: () => void; 
+  setNextRain: () => void;
 }
 
 const Settings: React.FC<SettingsProps> = ({
@@ -71,7 +75,7 @@ const Settings: React.FC<SettingsProps> = ({
   currentConditions,
   setCurrentConditions,
   nextRain,
-  setNextRain
+  setNextRain,
 }) => {
   return (
     <div className="settingsContainer">
@@ -84,7 +88,7 @@ const Settings: React.FC<SettingsProps> = ({
         notificationPermission={notificationPermission}
         askNotificationPermission={askNotificationPermission}
         isFahrenheit={isFahrenheit}
-        areNotificationsEnabled = {areNotificationsEnabled}
+        areNotificationsEnabled={areNotificationsEnabled}
         handleCheckboxChange={handleCheckboxChange}
         currentTemp={currentTemp}
         handleCustomizationChange={handleCustomizationChange}
@@ -192,12 +196,11 @@ const NotificationSetting: React.FC<NotificationProps> = ({
   setCurrentTemp,
   highsAndLows,
   setHighsAndLows,
-  currentConditions, 
+  currentConditions,
   setCurrentConditions,
   nextRain,
-  setNextRain 
+  setNextRain,
 }) => {
-  
   return (
     <div className="notificationSettingContainer">
       <h2 className="settingTitle">Notifications</h2>

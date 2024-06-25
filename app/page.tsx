@@ -278,7 +278,6 @@ export default function Home() {
     }
   };
 
-
   useEffect(() => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker
@@ -293,17 +292,29 @@ export default function Home() {
   const weeklySection = useRef(null);
   const comparatorSection = useRef(null);
 
-
-  
   const [notificationPermission, setNotificationPermission] = useState(
     typeof Notification !== 'undefined' ? Notification.permission : 'denied'
   );
-  const [areNotificationsEnabled, setAreNotificationsEnabled] = useLocalStorage("areNotificationsEnabled", false);
-  const [currentTemp, setCurrentTemp] = useLocalStorage("currentTemp", areNotificationsEnabled);
-  const [highsAndLows, setHighsAndLows] = useLocalStorage('highsAndLows', areNotificationsEnabled);
-  const [currentConditions, setCurrentConditions] = useLocalStorage('currentConditions', areNotificationsEnabled);
-  const [nextRain, setNextRain] = useLocalStorage("nextRain", areNotificationsEnabled);
-
+  const [areNotificationsEnabled, setAreNotificationsEnabled] = useLocalStorage(
+    'areNotificationsEnabled',
+    false
+  );
+  const [currentTemp, setCurrentTemp] = useLocalStorage(
+    'currentTemp',
+    areNotificationsEnabled
+  );
+  const [highsAndLows, setHighsAndLows] = useLocalStorage(
+    'highsAndLows',
+    areNotificationsEnabled
+  );
+  const [currentConditions, setCurrentConditions] = useLocalStorage(
+    'currentConditions',
+    areNotificationsEnabled
+  );
+  const [nextRain, setNextRain] = useLocalStorage(
+    'nextRain',
+    areNotificationsEnabled
+  );
 
   let cityName = 'New York'; //default
 
@@ -315,9 +326,7 @@ export default function Home() {
       cityName = (inputElement as HTMLInputElement).value;
       // Use cityName or update state as needed
     }
-
   }, []); // Empty dependency array means this effect runs only once after mount
-
 
   const handleCheckboxChange = () => {
     if (!areNotificationsEnabled && notificationPermission !== 'granted') {
@@ -330,7 +339,6 @@ export default function Home() {
     (setCheckboxState: React.Dispatch<React.SetStateAction<boolean>>) => () => {
       setCheckboxState((prevState: boolean) => !prevState);
     };
-
 
   return (
     <Providers>
@@ -417,11 +425,11 @@ export default function Home() {
             askNotificationPermission={AskNotificationPermission}
             notificationPermission={notificationPermission}
             closeSettings={toggleSettings}
-            areNotificationsEnabled = {areNotificationsEnabled}
+            areNotificationsEnabled={areNotificationsEnabled}
             handleCheckboxChange={handleCheckboxChange}
             currentTemp={currentTemp}
             handleCustomizationChange={handleCustomizationChange}
-            setCurrentTemp = {setCurrentTemp}
+            setCurrentTemp={setCurrentTemp}
             highsAndLows={highsAndLows}
             setHighsAndLows={setHighsAndLows}
             currentConditions={currentConditions}
@@ -440,7 +448,7 @@ export default function Home() {
         nextRain={nextRain}
         isFahrenheit={isFahrenheit}
         cityName={cityName}
-        />
+      />
     </Providers>
   );
 }
