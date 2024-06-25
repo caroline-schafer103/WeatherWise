@@ -46,24 +46,19 @@ const Settings: React.FC<SettingsProps> = ({
         <FaTimes />
       </button>
       <h1>Settings</h1>
-      <hr />
       <NotificationSetting
         notificationPermission={notificationPermission}
         askNotificationPermission={askNotificationPermission}
         isFahrenheit={isFahrenheit}
       />
-      <hr />
       <TemperatureSetting
         isFahrenheit={isFahrenheit}
         handleTempChange={handleTempChange}
       />
-      <hr />
       <TimeSetting
         isMilitary={isMilitary}
         handleTimeChange={handleTimeChange}
       />
-      <hr />
-
       <ColorSetting />
     </div>
   );
@@ -201,7 +196,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
       <h2 className="settingTitle">Notifications</h2>
       <div className="options">
         <label>
-          Enable Notifications:
+          Enable Notifications
           <input
             type="checkbox"
             checked={areNotificationsEnabled}
@@ -209,7 +204,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
           />
         </label>
         <label>
-          Show Current Temperature:
+          Show Current Temperature
           <input
             type="checkbox"
             checked={currentTemp}
@@ -217,7 +212,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
           />
         </label>
         <label>
-          Show Highs and Lows:
+          Show Highs and Lows
           <input
             type="checkbox"
             checked={highsAndLows}
@@ -225,7 +220,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
           />
         </label>
         <label>
-          Show Current Conditions:
+          Show Current Conditions
           <input
             type="checkbox"
             checked={currentConditions}
@@ -233,7 +228,7 @@ const NotificationSetting: React.FC<NotificationProps> = ({
           />
         </label>
         <label>
-          Show Next Rain:
+          Show Next Rain
           <input
             type="checkbox"
             checked={nextRain}
@@ -249,7 +244,7 @@ const ColorSetting = () => {
   return (
     <div className="colorSettingContainer">
       <h2 className="settingTitle">Theme</h2>
-      <ThemeSwitcher />
+        <ThemeSwitcher />
     </div>
   );
 };
