@@ -19,7 +19,7 @@ const ThemeSwitcher = () => {
   };
 
   return (
-    <div>
+    <form>
       <label>
         <input
           type="radio"
@@ -40,7 +40,7 @@ const ThemeSwitcher = () => {
         />
         Dark
       </label>
-    </div>
+    </form>
   );
 };
 

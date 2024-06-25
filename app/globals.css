@@ -10,6 +10,7 @@
   --componentBackgroundColor: #abc4ff;
   --textColor: #001845;
   --locationColor: #023e7d;
+  --labelColor: #333;
   --tempCold: #0353a4;
   --tempHot: #780116;
   --sun: #f8ed62;
@@ -22,6 +23,7 @@
   --componentBackgroundColor: #000;
   --textColor: #e2eafc;
   --locationColor: #ccdbfd;
+  --labelColor: #e2eafc;
   --tempCold: #abc4ff;
   --tempHot: #ff5252;
   --sun: #fff9ae;
@@ -370,6 +372,7 @@ nav {
   justify-content: center;
   align-items: center;
   width: 40%;
+  height: 90%;
   background-color: var(--componentBackgroundColor);
   margin: 40px;
   border-radius: 10px;
@@ -405,8 +408,9 @@ nav {
 }
 
 .settingTitle {
-  font-size: 1.2rem;
-  margin-bottom: 10px;
+  font-size: 1 rem;
+  text-align: center;
+  margin: 12px;
   color: var(--locationColor);
 }
 
@@ -414,13 +418,15 @@ nav {
 .tempSettingContainer label,
 .timeSettingContainer label,
 .colorSettingContainer label {
-  display: block;
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
 .notificationSettingContainer input[type='checkbox'],
 .tempSettingContainer input[type='radio'],
-.timeSettingContainer input[type='radio'] {
+.timeSettingContainer input[type='radio'],
+.colorSettingContainer input[type='radio'] {
   margin-right: 8px;
 }
 
@@ -428,8 +434,8 @@ nav {
 .tempSettingContainer label,
 .timeSettingContainer label,
 .colorSettingContainer label {
-  font-size: 1rem;
-  color: #333;
+  font-size: 10px;
+  color: var(--labelColor);
 }
 
 .theme-switcher {
@@ -438,9 +444,11 @@ nav {
 
 .tempSettingContainer form,
 .timeSettingContainer form,
+.colorSettingContainer,
 .notificationSettingContainer {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .tempSettingContainer label,
