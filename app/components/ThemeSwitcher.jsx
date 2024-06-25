@@ -26,6 +26,7 @@ const ThemeSwitcher = () => {
           value="light"
           checked={theme === 'light'}
           onChange={handleTheme}
+          defaultChecked
         />
         Light
       </label>

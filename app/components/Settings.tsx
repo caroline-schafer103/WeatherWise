@@ -117,6 +117,7 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
               value="regular"
               checked={!isMilitary}
               onChange={handleTimeChange}
+              defaultChecked
             />
             12 hour clock
           </label>
