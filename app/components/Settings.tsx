@@ -114,21 +114,21 @@ const TimeSetting: React.FC<TimeProps> = ({ handleTimeChange, isMilitary }) => {
             <input
               type="radio"
               name="time"
-              value="military"
-              checked={isMilitary}
-              onChange={handleTimeChange}
-            />
-            24 hour clock
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="time"
               value="regular"
               checked={!isMilitary}
               onChange={handleTimeChange}
             />
             12 hour clock
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="time"
+              value="military"
+              checked={isMilitary}
+              onChange={handleTimeChange}
+            />
+            24 hour clock
           </label>
         </div>
       </form>
