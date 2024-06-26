@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import {
   WiDaySunny,
@@ -17,6 +19,7 @@ interface WeatherConditionsProp {
   chanceOfRain: number;
   wind: number;
   humidity: number;
+  isFahrenheit: boolean;
 }
 
 const WeatherConditions: React.FC<WeatherConditionsProp> = ({
@@ -25,6 +28,7 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
   chanceOfRain,
   wind,
   humidity,
+  isFahrenheit,
 }) => {
   const getTemperatureIcon = (temp: number) => {
     if (temp > 70) {
@@ -52,12 +56,22 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
     }
   };
 
+  const convertTemp2 = (temp: number) => {
+    if (isFahrenheit) {
+      return Math.round(temp);
+    } else {
+      return Math.round(((temp - 32) * 5) / 9);
+    }
+  };
+
   return (
     <div className="WeatherConditionsContainer">
       <div className="condition-card">
         <h2>Temperature</h2>
         {getTemperatureIcon(temperature)}
-        <h3>{temperature}°F</h3>
+        <h3>
+          {temperature}
+        </h3>
       </div>
       <div className="condition-card">
         <h2>Precipitation</h2>
