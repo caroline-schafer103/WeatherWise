@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import HourlyForecast from './components/HourlyForecast';
 import WeeklyForecast from './components/WeeklyForecast';
 import Settings from './components/Settings';
@@ -68,6 +69,12 @@ export default function Home() {
   let wind: number = 0;
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const DynamicMapComponent = dynamic(
+    () => import('./components/MapComponent'),
+    {
+      ssr: false, // This disables server-side rendering for the MapComponent
+    }
+  );
 
   const toggleSettings = () => {
     setIsSettingsOpen((prev) => !prev);
@@ -422,7 +429,7 @@ export default function Home() {
               handleEnter={handleEnter}
             />
           </section>
-          {/* <MapComponent /> */}
+          <DynamicMapComponent />
         </main>
       </section>
 
