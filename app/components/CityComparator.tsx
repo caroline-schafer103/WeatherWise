@@ -164,6 +164,7 @@ const City: React.FC<CityProps> = ({
         chanceOfRain={chanceOfRain}
         wind={wind}
         humidity={humidity}
+        isFahrenheit={isFahrenheit}
       />
     </div>
   );
