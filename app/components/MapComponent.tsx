@@ -49,17 +49,34 @@ const MapComponent: React.FC = () => {
       }
     ).addTo(map);
 
+    const getWeatherInfo = async (lat: number, lng: number) => {
+      const url1 = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=9b8505bdc49bc9746c25796f9f06ef67&units=imperial`;
+      const weatherResponse = await fetch(url1);
+      const weatherJson = await weatherResponse.json();
+      const temp = weatherJson.main.temp;
+      const windSpeed = weatherJson.wind.speed;
+      const humidity = weatherJson.main.humidity;
+      const cloudiness = weatherJson.clouds.all;
+      return { temperature: Math.round(temp), windSpeed: Math.round(windSpeed), humidity: humidity, cloudiness:cloudiness};
+    };
+
     // Add a click event listener to the map
-    map.on('click', function (event) {
+    map.on('click', async function (event) {
       // Get the latitude and longitude from the event
       const lat = event.latlng.lat;
       const lng = event.latlng.lng;
 
+      const weather = await getWeatherInfo(lat, lng);
+      const temp = weather.temperature;
+      const tempC = Math.round(((temp - 32) * 5) / 9);
+      const windSpeed = weather.windSpeed;
+      const humidity = weather.humidity;
+      //const cloudiness = weather.cloudiness;
       // Create a new marker and add it to the map
       const marker = L.marker([lat, lng]).addTo(map!);
 
-      // Show the coordinates in a popup
-      marker.bindPopup(`Latitude: ${lat}<br>Longitude: ${lng}`).openPopup();
+      // Show the coordinates and temperature in a popup
+      marker.bindPopup(`Latitude: ${lat.toFixed(4)}<br>Longitude: ${lng.toFixed(4)}<br>Temperature: ${temp}°F/${tempC}°C<br>Wind Speed: ${windSpeed} mph<br> Humidity: ${humidity}%`).openPopup();
 
       // Add a click event listener to the marker to remove it when clicked
       marker.on('click', function () {
