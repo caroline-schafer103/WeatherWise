@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -30,7 +30,9 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
   humidity,
   isFahrenheit,
 }) => {
-  const [displayTemperature, setDisplayTemperature] = useState<number | null>(null);
+  const [displayTemperature, setDisplayTemperature] = useState<number | null>(
+    null
+  );
   const [displayUnit, setDisplayUnit] = useState<string | null>(null);
 
   useEffect(() => {
