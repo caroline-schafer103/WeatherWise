@@ -57,7 +57,12 @@ const MapComponent: React.FC = () => {
       const windSpeed = weatherJson.wind.speed;
       const humidity = weatherJson.main.humidity;
       const cloudiness = weatherJson.clouds.all;
-      return { temperature: Math.round(temp), windSpeed: Math.round(windSpeed), humidity: humidity, cloudiness:cloudiness};
+      return {
+        temperature: Math.round(temp),
+        windSpeed: Math.round(windSpeed),
+        humidity: humidity,
+        cloudiness: cloudiness,
+      };
     };
 
     // Add a click event listener to the map
@@ -76,7 +81,11 @@ const MapComponent: React.FC = () => {
       const marker = L.marker([lat, lng]).addTo(map!);
 
       // Show the coordinates and temperature in a popup
-      marker.bindPopup(`Latitude: ${lat.toFixed(4)}<br>Longitude: ${lng.toFixed(4)}<br>Temperature: ${temp}°F/${tempC}°C<br>Wind Speed: ${windSpeed} mph<br> Humidity: ${humidity}%`).openPopup();
+      marker
+        .bindPopup(
+          `Latitude: ${lat.toFixed(4)}<br>Longitude: ${lng.toFixed(4)}<br>Temperature: ${temp}°F/${tempC}°C<br>Wind Speed: ${windSpeed} mph<br> Humidity: ${humidity}%`
+        )
+        .openPopup();
 
       // Add a click event listener to the marker to remove it when clicked
       marker.on('click', function () {
