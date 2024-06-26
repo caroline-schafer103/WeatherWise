@@ -7,16 +7,16 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
 const MapComponent: React.FC = () => {
   const mapRef = useRef<HTMLDivElement>(null);
-  let map: L.Map | null = null;
+  let mapRefInstance = useRef<L.Map | null>(null);
 
   useEffect(() => {
-    if (!mapRef.current) {
-      // map container not mounted yet, bail out
+    if (typeof window === 'undefined' || !mapRef.current) {
+      // This check ensures the code runs only on the client side and if mapRef is available
       return;
     }
 
-    if (map) {
-      // map already initialized, bail out
+    if (mapRefInstance.current) {
+      // Map already initialized, bail out
       return;
     }
 
@@ -34,12 +34,12 @@ const MapComponent: React.FC = () => {
     L.Marker.prototype.options.icon = DefaultIcon;
 
     const key = 'exKn5nnmEZ4jRllwhRqo';
-    map = L.map(mapRef.current).setView([40.7128, -74.006], 14); // New York City
+    const map = L.map(mapRef.current).setView([40.7128, -74.006], 14); // New York City
+    mapRefInstance.current = map;
 
     L.tileLayer(
       `https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${key}`,
       {
-        //style URL
         tileSize: 512,
         zoomOffset: -1,
         minZoom: 1,
@@ -76,9 +76,10 @@ const MapComponent: React.FC = () => {
       const tempC = Math.round(((temp - 32) * 5) / 9);
       const windSpeed = weather.windSpeed;
       const humidity = weather.humidity;
-      //const cloudiness = weather.cloudiness;
+      // const cloudiness = weather.cloudiness;
+
       // Create a new marker and add it to the map
-      const marker = L.marker([lat, lng]).addTo(map!);
+      const marker = L.marker([lat, lng]).addTo(map);
 
       // Show the coordinates and temperature in a popup
       marker
@@ -89,20 +90,20 @@ const MapComponent: React.FC = () => {
 
       // Add a click event listener to the marker to remove it when clicked
       marker.on('click', function () {
-        map!.removeLayer(marker);
+        map.removeLayer(marker);
       });
     });
 
     // Clean up on unmount
     return () => {
-      if (map) {
-        map.remove();
-        map = null;
+      if (mapRefInstance.current) {
+        mapRefInstance.current.remove();
+        mapRefInstance.current = null;
       }
     };
   }, []);
 
-  return <div ref={mapRef} style={{ height: '500px', width: '500px' }} />;
+  return <div ref={mapRef} style={{ height: '500px', width: '100%' }} />;
 };
 
 export default MapComponent;
