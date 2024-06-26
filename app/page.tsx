@@ -185,26 +185,29 @@ export default function Home() {
     if (meteoData) {
       const month = new Date().toLocaleString('default', { month: 'long' });
       const currentDay = new Date().getDate();
-      const newForecastData = meteoData.daily.temperature_2m_max.map((high: number, index: number) => {
-        const nextDay = currentDay + index;
-        const nextDate = new Date();
-        nextDate.setDate(nextDay);
-        const nextDayOfMonth = nextDate.getDate();
-        const nextMonth = nextDate.toLocaleString('default', { month: 'long' });
-        
-        return {
-          day: nextMonth + ' ' + String(nextDayOfMonth),
-          high: Math.round(high),
-          low: Math.round(meteoData.daily.temperature_2m_min[index]),
-          weather: WEATHER_CODES[String(meteoData.daily.weather_code[index])],
-          chanceOfRain: meteoData.daily.precipitation_probability_max[index],
-        };
-      });
-      
+      const newForecastData = meteoData.daily.temperature_2m_max.map(
+        (high: number, index: number) => {
+          const nextDay = currentDay + index;
+          const nextDate = new Date();
+          nextDate.setDate(nextDay);
+          const nextDayOfMonth = nextDate.getDate();
+          const nextMonth = nextDate.toLocaleString('default', {
+            month: 'long',
+          });
+
+          return {
+            day: nextMonth + ' ' + String(nextDayOfMonth),
+            high: Math.round(high),
+            low: Math.round(meteoData.daily.temperature_2m_min[index]),
+            weather: WEATHER_CODES[String(meteoData.daily.weather_code[index])],
+            chanceOfRain: meteoData.daily.precipitation_probability_max[index],
+          };
+        }
+      );
+
       setWeeklyForecastData(newForecastData);
     }
   }, [meteoData]);
-  
 
   //useEffect for hourly
   useEffect(() => {

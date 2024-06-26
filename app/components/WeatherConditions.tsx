@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   WiDaySunny,
   WiRain,
@@ -30,6 +30,23 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
   humidity,
   isFahrenheit,
 }) => {
+  const [displayTemperature, setDisplayTemperature] = useState<number | null>(
+    null
+  );
+  const [displayUnit, setDisplayUnit] = useState<string | null>(null);
+
+  useEffect(() => {
+    const convertTemp = (temp: number) => {
+      if (isFahrenheit) {
+        return Math.round(temp);
+      } else {
+        return Math.round(((temp - 32) * 5) / 9);
+      }
+    };
+    setDisplayTemperature(convertTemp(temperature));
+    setDisplayUnit(isFahrenheit ? '°F' : '°C');
+  }, [temperature, isFahrenheit]);
+
   const getTemperatureIcon = (temp: number) => {
     if (temp > 70) {
       return <WiThermometer className="tempHot" />;
@@ -56,21 +73,14 @@ const WeatherConditions: React.FC<WeatherConditionsProp> = ({
     }
   };
 
-  const convertTemp2 = (temp: number) => {
-    if (isFahrenheit) {
-      return Math.round(temp);
-    } else {
-      return Math.round(((temp - 32) * 5) / 9);
-    }
-  };
-
   return (
     <div className="WeatherConditionsContainer">
       <div className="condition-card">
         <h2>Temperature</h2>
         {getTemperatureIcon(temperature)}
         <h3>
-          {temperature}
+          {displayTemperature !== null ? displayTemperature : 'Loading...'}
+          {displayUnit !== null ? displayUnit : ''}
         </h3>
       </div>
       <div className="condition-card">
